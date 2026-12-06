@@ -1,1 +1,1 @@
-extends "res://FristMenu/new_script.gd"
+extends "uid://bpeemtxyf5vhd"
