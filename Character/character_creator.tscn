@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://bqw6w3bmawcme"]
+
+[ext_resource type="Script" uid="uid://woawa4fef84e" path="res://Character/character_creator.gd" id="1_c1fp5"]
+[ext_resource type="Resource" uid="uid://cak7b2fudni78" path="res://Character/CharacterData/FichaEmBranco.tres" id="2_faoi0"]
+
+[node name="CharacterCreator" type="Control" unique_id=1869737634 node_paths=PackedStringArray("start_creating_button", "referencia_nome")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_c1fp5")
+start_creating_button = NodePath("EditarNome/Vbox/Button")
+referencia_nome = NodePath("EditarNome/Vbox/TextEdit")
+referencia_da_nova_ficha = ExtResource("2_faoi0")
+
+[node name="EditarNome" type="CenterContainer" parent="." unique_id=317386834]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Vbox" type="VBoxContainer" parent="EditarNome" unique_id=1799021330]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="EditarNome/Vbox" unique_id=645830281]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+text = "Nome"
+horizontal_alignment = 1
+
+[node name="TextEdit" type="TextEdit" parent="EditarNome/Vbox" unique_id=1379819195]
+custom_minimum_size = Vector2(150, 25)
+layout_mode = 2
+
+[node name="Button" type="Button" parent="EditarNome/Vbox" unique_id=757822928]
+layout_mode = 2
+text = "Start"
+
+[connection signal="pressed" from="EditarNome/Vbox/Button" to="." method="_on_button_pressed"]
