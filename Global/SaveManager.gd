@@ -1,19 +1,33 @@
 extends Node
 
 const PASTA_FICHAS := "user://characters"
-
+const PASTA_IMAGEM_PERSONAGEM := "user://characters/images"
 
 func _ready() -> void:
-	garantir_pasta()
+	garantir_pasta(PASTA_FICHAS)
+	garantir_pasta(PASTA_IMAGEM_PERSONAGEM)
 
 
 ## checa e garante que que a pasta de ficha existe
-func garantir_pasta() -> void:
-	if DirAccess.open(PASTA_FICHAS) == null:
-		var erro := DirAccess.make_dir_recursive_absolute(PASTA_FICHAS)
+func garantir_pasta(caminho) -> void:
+	if DirAccess.open(caminho) == null:
+		var erro := DirAccess.make_dir_recursive_absolute(caminho)
 
 		if erro != OK:
-			push_error("Não foi possível criar a pasta de fichas.")
+			push_error("Não foi possível criar a pasta referente ao caminho: ." + caminho)
+
+# salva a imagem de um personagem em formato png com o id no nome para indentificar
+func salvar_imagem(ficha: CharacterDataResource, imagem: Image) -> bool:
+	if ficha.id.is_empty():
+		ficha.id =  gerar_id()
+	var caminho := PASTA_IMAGEM_PERSONAGEM.path_join(ficha.id + ".png")
+	var erro := imagem.save_png(caminho)
+	if erro != OK:
+		push_error("Nao foi possivel carregar a imagem com o caminho: " + caminho)
+		return false
+	ficha.caminho_da_imagem = caminho
+	return true
+
 
 ## Salvar Fichas
 func salvar_ficha(ficha: CharacterDataResource) -> bool:

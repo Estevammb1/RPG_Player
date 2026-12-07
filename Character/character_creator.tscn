@@ -26,6 +26,12 @@ grow_vertical = 2
 [node name="Vbox" type="VBoxContainer" parent="EditarNome" unique_id=1799021330]
 layout_mode = 2
 
+[node name="FileDialog" type="FileDialog" parent="EditarNome/Vbox" unique_id=1347785808]
+oversampling_override = 1.0
+position = Vector2i(0, 36)
+visible = true
+access = 2
+
 [node name="Label" type="Label" parent="EditarNome/Vbox" unique_id=645830281]
 custom_minimum_size = Vector2(150, 0)
 layout_mode = 2

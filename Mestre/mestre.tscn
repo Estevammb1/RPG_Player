@@ -1,9 +1,34 @@
 [gd_scene format=3 uid="uid://bsx86weiaa3or"]
 
-[node name="Mestre" type="Control" unique_id=1502409459]
+[ext_resource type="Script" uid="uid://cti1rl47e3xbg" path="res://Mestre/mestre.gd" id="1_8yn5b"]
+[ext_resource type="Resource" uid="uid://cak7b2fudni78" path="res://Character/CharacterData/FichaEmBranco.tres" id="2_8opix"]
+
+[node name="Mestre" type="Control" unique_id=1502409459 node_paths=PackedStringArray("file_explorer", "button", "texture")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_8yn5b")
+file_explorer = NodePath("FileDialog")
+button = NodePath("Button")
+texture = NodePath("Sprite2D")
+placeHolder_respice = ExtResource("2_8opix")
+metadata/_edit_lock_ = true
+
+[node name="FileDialog" type="FileDialog" parent="." unique_id=541639029]
+title = "Open a File"
+file_mode = 0
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1959066038]
+position = Vector2(67, 60)
+
+[node name="Button" type="Button" parent="." unique_id=974080639]
+layout_mode = 0
+offset_left = 401.0
+offset_top = 178.0
+offset_right = 713.0
+offset_bottom = 272.0
+text = "Open File explorer
+"

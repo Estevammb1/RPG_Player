@@ -8,6 +8,6 @@ func _ready() -> void:
 	CharacterManager.character_resource_data = referencia_da_nova_ficha
 
 func _on_button_pressed() -> void:
-	SaveManager.salvar_ficha(referencia_da_nova_ficha)
 	CharacterManager.character_resource_data.nome = referencia_nome.text
+	SaveManager.salvar_ficha(referencia_da_nova_ficha)
 	print(CharacterManager.character_resource_data.nome)
