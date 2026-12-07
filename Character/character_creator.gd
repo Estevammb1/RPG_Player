@@ -5,8 +5,9 @@ extends Control
 @export var referencia_da_nova_ficha: CharacterDataResource
 
 func _ready() -> void:
-	GlobalReference.character_resource_data = referencia_da_nova_ficha
+	CharacterManager.character_resource_data = referencia_da_nova_ficha
 
 func _on_button_pressed() -> void:
-	GlobalReference.character_resource_data.nome = referencia_nome.text
-	print(GlobalReference.character_resource_data.nome)
+	SaveManager.salvar_ficha(referencia_da_nova_ficha)
+	CharacterManager.character_resource_data.nome = referencia_nome.text
+	print(CharacterManager.character_resource_data.nome)

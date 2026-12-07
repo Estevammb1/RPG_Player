@@ -11,13 +11,14 @@ config_version=5
 [application]
 
 config/name="New Project"
-run/main_scene="uid://bvrfi775pw575"
+run/main_scene="uid://bsx86weiaa3or"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
 
 [autoload]
 
-GlobalReference="*uid://na17qg3iab0u"
+CharacterManager="*uid://na17qg3iab0u"
+SaveManager="*uid://bl0kk3sux1kib"
 
 [display]
 

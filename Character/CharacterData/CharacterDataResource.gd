@@ -2,6 +2,7 @@ class_name CharacterDataResource
 extends Resource
 
 @export_category("Character Info")
+@export var id: String = ""
 @export var nome: String
 @export var nivel: int
 @export var experiencia: int
