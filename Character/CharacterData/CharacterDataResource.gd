@@ -9,7 +9,6 @@ extends Resource
 @export var nivel: int
 @export var experiencia: int
 @export var classe: CharacterClassData
-# depois trocar para recurso
 
 @export_category("Character Numbers")
 @export var vida_maxima: int
@@ -20,7 +19,8 @@ extends Resource
 @export_category("Character Abilities")
 @export var forca: int
 @export var agilidade: int
-@export var resistencia: int
+@export var vigor: int
 @export var inteligencia: int
 @export var carisma: int
 @export var instinto: int
+@export var forca_de_vontade: int

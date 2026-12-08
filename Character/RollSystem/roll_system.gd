@@ -1,0 +1,103 @@
+class_name RollSystem
+
+extends RefCounted
+
+
+static func obter_valor_do_atributo(
+	atributo: RollComponentData.Atributo,
+	personagem: CharacterDataResource
+) -> int:
+	match atributo:
+		RollComponentData.Atributo.FORCA:
+			return personagem.forca
+
+		RollComponentData.Atributo.AGILIDADE:
+			return personagem.agilidade
+
+		RollComponentData.Atributo.VIGOR:
+			return personagem.vigor
+
+		RollComponentData.Atributo.INTELIGENCIA:
+			return personagem.inteligencia
+
+		RollComponentData.Atributo.CARISMA:
+			return personagem.carisma
+
+		RollComponentData.Atributo.INSTINTO:
+			return personagem.instinto
+
+		RollComponentData.Atributo.FORCA_DE_VONTADE:
+			return personagem.forca_de_vontade
+
+		_:
+			return 0
+
+static func rolar_componente(
+	componente: RollComponentData,
+	personagem: CharacterDataResource
+) -> Dictionary:
+	var resultados_dos_dados: Array[int] = []
+	var total_dos_dados: int = 0
+
+	for contador in range(componente.quantidade_de_dados):
+		var resultado: int = randi_range(1, componente.faces_do_dado)
+
+		resultados_dos_dados.append(resultado)
+		total_dos_dados += resultado
+
+	var valor_do_atributo: int = obter_valor_do_atributo(
+		componente.atributo,
+		personagem
+	)
+
+	var total: int = (
+		total_dos_dados
+		+ valor_do_atributo
+		+ componente.modificador_fixo
+	)
+
+	return {
+		"resultados_dos_dados": resultados_dos_dados,
+		"total_dos_dados": total_dos_dados,
+		"valor_do_atributo": valor_do_atributo,
+		"modificador_fixo": componente.modificador_fixo,
+		"tipo_de_dano": componente.tipo_de_dano,
+		"total": total
+	}
+
+
+static func rolar_formula(
+	formula: RollFormulaData,
+	personagem: CharacterDataResource
+) -> Dictionary:
+	var resultados_dos_componentes: Array[Dictionary] = []
+	var totais_por_tipo: Dictionary = {}
+	var total_geral: int = 0
+
+	for componente in formula.componentes:
+		if componente == null:
+			continue
+
+		var resultado: Dictionary = rolar_componente(
+			componente,
+			personagem
+		)
+
+		resultados_dos_componentes.append(resultado)
+		total_geral += resultado["total"]
+
+		var tipo_de_dano: int = resultado["tipo_de_dano"]
+
+		if not totais_por_tipo.has(tipo_de_dano):
+			totais_por_tipo[tipo_de_dano] = 0
+
+		totais_por_tipo[tipo_de_dano] += resultado["total"]
+
+	return {
+		"id": formula.id,
+		"nome": formula.nome,
+		"tipo_de_resultado": formula.tipo_de_resultado,
+		"componentes": resultados_dos_componentes,
+		"totais_por_tipo": totais_por_tipo,
+		"total_geral": total_geral
+	}
