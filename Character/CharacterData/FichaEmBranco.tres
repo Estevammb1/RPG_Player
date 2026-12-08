@@ -1,7 +1,9 @@
 [gd_resource type="Resource" script_class="CharacterDataResource" format=3 uid="uid://cak7b2fudni78"]
 
 [ext_resource type="Script" uid="uid://k7un68a1acaq" path="res://Character/CharacterData/CharacterDataResource.gd" id="1_7hk1o"]
+[ext_resource type="Resource" uid="uid://8cdiwunc8a24" path="res://Character/Classes/ResourceClass/classe_guerreiro.tres" id="1_32gbj"]
 
 [resource]
 script = ExtResource("1_7hk1o")
+classe = ExtResource("1_32gbj")
 metadata/_custom_type_script = "uid://k7un68a1acaq"
