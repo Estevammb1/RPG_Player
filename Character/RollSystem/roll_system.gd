@@ -116,7 +116,8 @@ static func obter_nome_do_enum(
 
 static func rolar_teste(
 	personagem: CharacterDataResource,
-	formula: RollFormulaData
+	formula: RollFormulaData,
+	modo: RollFormulaData.ModoTeste
 ) -> Dictionary:
 	var resultados_das_rolagens: Array[Dictionary] = []
 	var resultado_final_do_teste: int = 0
@@ -126,7 +127,7 @@ static func rolar_teste(
 		if componente == null:
 			continue
 		if componente.base_do_teste:
-			var resultado: Dictionary = rolar_componente_base_do_teste(componente, personagem, formula.modo_teste)
+			var resultado: Dictionary = rolar_componente_base_do_teste(componente, personagem, modo)
 			resultados_das_rolagens.append(resultado)
 			resultado_final_do_teste += resultado["total"]
 			dados_mantidos_teste = resultado["dados_mantidos"]
@@ -134,7 +135,7 @@ static func rolar_teste(
 				dado_descartado = 0
 			else:
 				dado_descartado = resultado["dado_descartado"]
-		if componente.base_do_teste == false:
+		else:
 			var resultado: Dictionary = rolar_componente(componente, personagem)
 			resultados_das_rolagens.append(resultado)
 			resultado_final_do_teste += resultado["total"]
@@ -143,6 +144,7 @@ static func rolar_teste(
 		"nome": formula.nome,
 		"tipo_de_resultado": formula.tipo_de_resultado,
 		"tipo_de_resultado_nome": obter_nome_do_enum(RollFormulaData.TipoResultado, formula.tipo_de_resultado),
+		"resultados_das_rolagens": resultados_das_rolagens,
 		"total_geral": resultado_final_do_teste,
 		"modo": obter_nome_do_enum(RollFormulaData.ModoTeste, formula.modo_teste),
 		"dados_mantidos": dados_mantidos_teste,
@@ -158,7 +160,7 @@ static func rolar_componente_base_do_teste(
 	var resultado := rolar_componente(componente, personagem)
 	var dados_rolados: Array[int] = resultado["resultados_dos_dados"]
 	var dados_mantidos: Array[int] = dados_rolados.duplicate()
-	resultado["dado_descartado"] = null
+	resultado["dado_descartado"] = 0
 
 	if modo != RollFormulaData.ModoTeste.NORMAL and not dados_rolados.is_empty():
 		var dado_extra := randi_range(1, componente.faces_do_dado)
