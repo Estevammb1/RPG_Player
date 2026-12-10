@@ -1,7 +1,6 @@
 class_name RollSystem
 extends RefCounted
 
-
 static func obter_valor_do_atributo(
 	atributo: RollComponentData.Atributo,
 	personagem: CharacterDataResource
@@ -113,3 +112,70 @@ static func obter_nome_do_enum(
 		return "DESCONHECIDO"
 	
 	return str(nome)
+
+
+static func rolar_teste(
+	personagem: CharacterDataResource,
+	formula: RollFormulaData
+) -> Dictionary:
+	var resultados_das_rolagens: Array[Dictionary] = []
+	var resultado_final_do_teste: int = 0
+	var dados_mantidos_teste: Array[int] = []
+	var dado_descartado: int = 0
+	for componente in formula.componentes:
+		if componente == null:
+			continue
+		if componente.base_do_teste:
+			var resultado: Dictionary = rolar_componente_base_do_teste(componente, personagem, formula.modo_teste)
+			resultados_das_rolagens.append(resultado)
+			resultado_final_do_teste += resultado["total"]
+			dados_mantidos_teste = resultado["dados_mantidos"]
+			if formula.modo_teste == formula.ModoTeste.NORMAL:
+				dado_descartado = 0
+			else:
+				dado_descartado = resultado["dado_descartado"]
+		if componente.base_do_teste == false:
+			var resultado: Dictionary = rolar_componente(componente, personagem)
+			resultados_das_rolagens.append(resultado)
+			resultado_final_do_teste += resultado["total"]
+	return {
+		"id": formula.id,
+		"nome": formula.nome,
+		"tipo_de_resultado": formula.tipo_de_resultado,
+		"tipo_de_resultado_nome": obter_nome_do_enum(RollFormulaData.TipoResultado, formula.tipo_de_resultado),
+		"total_geral": resultado_final_do_teste,
+		"modo": obter_nome_do_enum(RollFormulaData.ModoTeste, formula.modo_teste),
+		"dados_mantidos": dados_mantidos_teste,
+		"dado_descartado": dado_descartado
+	}
+
+
+static func rolar_componente_base_do_teste(
+	componente: RollComponentData,
+	personagem: CharacterDataResource,
+	modo: RollFormulaData.ModoTeste
+) -> Dictionary:
+	var resultado := rolar_componente(componente, personagem)
+	var dados_rolados: Array[int] = resultado["resultados_dos_dados"]
+	var dados_mantidos: Array[int] = dados_rolados.duplicate()
+	resultado["dado_descartado"] = null
+
+	if modo != RollFormulaData.ModoTeste.NORMAL and not dados_rolados.is_empty():
+		var dado_extra := randi_range(1, componente.faces_do_dado)
+		dados_rolados.append(dado_extra)
+		dados_mantidos.append(dado_extra)
+
+		var descartado: int = dados_mantidos.min()
+		if modo == RollFormulaData.ModoTeste.DESVANTAGEM:
+			descartado = dados_mantidos.max()
+
+		dados_mantidos.erase(descartado)
+		resultado["dado_descartado"] = descartado
+
+		# O total já inclui os dados originais, o atributo e o bônus fixo.
+		var ajuste := dado_extra - descartado
+		resultado["total_dos_dados"] += ajuste
+		resultado["total"] += ajuste
+
+	resultado["dados_mantidos"] = dados_mantidos
+	return resultado

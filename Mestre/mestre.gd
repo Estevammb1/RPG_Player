@@ -8,7 +8,7 @@ extends Control
 @export var teste_roll_system: Button
 @export var ataque_basico: AbilityData
 @export var test_espada_curta: EquipmentData
-
+@export var teste_de_teste: RollFormulaData
 
 func _ready() -> void:
 	teste_roll_system.pressed.connect(testar_roll_system)
@@ -34,5 +34,7 @@ func display_character_info(ficha: CharacterDataResource) -> void:
 
 
 func testar_roll_system() -> void:
-	var teste = AbilitySystem.executar_habilidade(placeHolder_respice, ataque_basico, test_espada_curta)
+	var teste = RollSystem.rolar_teste(placeHolder_respice, teste_de_teste)
 	print(teste)
+	#var teste = AbilitySystem.executar_habilidade(placeHolder_respice, ataque_basico, test_espada_curta)
+	#print(teste)

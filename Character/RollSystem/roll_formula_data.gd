@@ -9,8 +9,11 @@ enum TipoResultado {
 	OUTRO
 }
 
+enum ModoTeste { NORMAL, VANTAGEM, DESVANTAGEM }
 
 
+
+@export var modo_teste: ModoTeste = ModoTeste.NORMAL
 
 @export_category("Identificação")
 

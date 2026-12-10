@@ -4,6 +4,7 @@
 [ext_resource type="Resource" uid="uid://cak7b2fudni78" path="res://Character/CharacterData/FichaEmBranco.tres" id="2_8opix"]
 [ext_resource type="Resource" uid="uid://of8mf5vnv6g6" path="res://Character/Habilidade/Basics/ataque_basico.tres" id="3_rql07"]
 [ext_resource type="Resource" uid="uid://bhu1rqhn7pu0h" path="res://Character/Equipamento/ListaDeEquipamentoSimples/Espadas/espada_curta_simples.tres" id="4_rql07"]
+[ext_resource type="Resource" uid="uid://c0v64k183q8lh" path="res://Character/Testes/teste_de_teste.tres" id="5_rb4d3"]
 
 [node name="Mestre" type="Control" unique_id=1502409459 node_paths=PackedStringArray("file_explorer", "button", "texture", "teste_roll_system")]
 layout_mode = 3
@@ -20,6 +21,7 @@ placeHolder_respice = ExtResource("2_8opix")
 teste_roll_system = NodePath("TesteRollSystem")
 ataque_basico = ExtResource("3_rql07")
 test_espada_curta = ExtResource("4_rql07")
+teste_de_teste = ExtResource("5_rb4d3")
 metadata/_edit_lock_ = true
 
 [node name="FileDialog" type="FileDialog" parent="." unique_id=541639029]

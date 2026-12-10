@@ -31,6 +31,8 @@ enum TipoDano {
 
 @export_category("Dados")
 
+@export var base_do_teste: bool = false
+
 @export_range(0, 100, 1)
 var quantidade_de_dados: int = 1
 
