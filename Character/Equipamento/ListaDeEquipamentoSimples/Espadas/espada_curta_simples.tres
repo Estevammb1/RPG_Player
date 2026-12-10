@@ -7,13 +7,13 @@
 [sub_resource type="Resource" id="Resource_mxsk4"]
 script = ExtResource("1_nksd5")
 faces_do_dado = 4
-atributo = 1
 modificador_fixo = 2
 tipo_de_dano = 1
 metadata/_custom_type_script = "uid://ddihurdl2bt6q"
 
 [resource]
 script = ExtResource("3_a5vq0")
+id = &"Espada Curta"
 nome = "Espada Curta"
 alcance = 1
 componentes_de_dano = Array[ExtResource("1_nksd5")]([SubResource("Resource_mxsk4")])

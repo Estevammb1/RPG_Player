@@ -1,5 +1,4 @@
 class_name RollSystem
-
 extends RefCounted
 
 
@@ -62,6 +61,7 @@ static func rolar_componente(
 		"valor_do_atributo": valor_do_atributo,
 		"modificador_fixo": componente.modificador_fixo,
 		"tipo_de_dano": componente.tipo_de_dano,
+		"tipo_de_dano_nome": obter_nome_do_enum(RollComponentData.TipoDano, componente.tipo_de_dano),
 		"total": total
 	}
 
@@ -97,7 +97,19 @@ static func rolar_formula(
 		"id": formula.id,
 		"nome": formula.nome,
 		"tipo_de_resultado": formula.tipo_de_resultado,
+		"tipo_de_resultado_nome": obter_nome_do_enum(RollFormulaData.TipoResultado, formula.tipo_de_resultado),
 		"componentes": resultados_dos_componentes,
 		"totais_por_tipo": totais_por_tipo,
 		"total_geral": total_geral
 	}
+
+static func obter_nome_do_enum(
+	enum_dados: Dictionary,
+	valor: int
+) -> String:
+	var nome = enum_dados.find_key(valor)
+	
+	if nome == null:
+		return "DESCONHECIDO"
+	
+	return str(nome)

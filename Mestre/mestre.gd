@@ -6,7 +6,7 @@ extends Control
 @export var texture: Sprite2D
 @export var placeHolder_respice: CharacterDataResource
 @export var teste_roll_system: Button
-@export var golpe_debilitante: AbilityData
+@export var ataque_basico: AbilityData
 @export var test_espada_curta: EquipmentData
 
 
@@ -34,6 +34,5 @@ func display_character_info(ficha: CharacterDataResource) -> void:
 
 
 func testar_roll_system() -> void:
-	var formula = golpe_debilitante.rolagens
-	var resultado = RollSystem.rolar_formula(formula[0], placeHolder_respice)
-	print(resultado)
+	var teste = AbilitySystem.executar_habilidade(placeHolder_respice, ataque_basico, test_espada_curta)
+	print(teste)

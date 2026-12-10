@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cti1rl47e3xbg" path="res://Mestre/mestre.gd" id="1_8yn5b"]
 [ext_resource type="Resource" uid="uid://cak7b2fudni78" path="res://Character/CharacterData/FichaEmBranco.tres" id="2_8opix"]
-[ext_resource type="Resource" uid="uid://dxk20dlt2tujj" path="res://Character/Habilidade/Lutador/golpe_debilitante.tres" id="3_upk5m"]
+[ext_resource type="Resource" uid="uid://of8mf5vnv6g6" path="res://Character/Habilidade/Basics/ataque_basico.tres" id="3_rql07"]
 [ext_resource type="Resource" uid="uid://bhu1rqhn7pu0h" path="res://Character/Equipamento/ListaDeEquipamentoSimples/Espadas/espada_curta_simples.tres" id="4_rql07"]
 
 [node name="Mestre" type="Control" unique_id=1502409459 node_paths=PackedStringArray("file_explorer", "button", "texture", "teste_roll_system")]
@@ -18,7 +18,7 @@ button = NodePath("Button")
 texture = NodePath("Sprite2D")
 placeHolder_respice = ExtResource("2_8opix")
 teste_roll_system = NodePath("TesteRollSystem")
-golpe_debilitante = ExtResource("3_upk5m")
+ataque_basico = ExtResource("3_rql07")
 test_espada_curta = ExtResource("4_rql07")
 metadata/_edit_lock_ = true
 

@@ -10,6 +10,8 @@ enum TipoResultado {
 }
 
 
+
+
 @export_category("Identificação")
 
 @export var id: StringName = &""
@@ -17,7 +19,6 @@ enum TipoResultado {
 
 
 @export_category("Fórmula")
-
 @export var tipo_de_resultado: TipoResultado = TipoResultado.TESTE
-
+@export var recebe_componentes_do_equipamento: bool = false
 @export var componentes: Array[RollComponentData] = []
