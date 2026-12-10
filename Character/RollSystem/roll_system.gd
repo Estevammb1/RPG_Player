@@ -131,10 +131,7 @@ static func rolar_teste(
 			resultados_das_rolagens.append(resultado)
 			resultado_final_do_teste += resultado["total"]
 			dados_mantidos_teste = resultado["dados_mantidos"]
-			if formula.modo_teste == formula.ModoTeste.NORMAL:
-				dado_descartado = 0
-			else:
-				dado_descartado = resultado["dado_descartado"]
+			dado_descartado = resultado["dado_descartado"]
 		else:
 			var resultado: Dictionary = rolar_componente(componente, personagem)
 			resultados_das_rolagens.append(resultado)
@@ -146,7 +143,7 @@ static func rolar_teste(
 		"tipo_de_resultado_nome": obter_nome_do_enum(RollFormulaData.TipoResultado, formula.tipo_de_resultado),
 		"resultados_das_rolagens": resultados_das_rolagens,
 		"total_geral": resultado_final_do_teste,
-		"modo": obter_nome_do_enum(RollFormulaData.ModoTeste, formula.modo_teste),
+		"modo": obter_nome_do_enum(RollFormulaData.ModoTeste, modo),
 		"dados_mantidos": dados_mantidos_teste,
 		"dado_descartado": dado_descartado
 	}
