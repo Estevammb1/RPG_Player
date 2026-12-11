@@ -6,6 +6,4 @@
 script = ExtResource("1_n6l8b")
 name_da_classe = "Guerreiro"
 descricao = "Lutador que usa golpes potendes"
-vida_base = 10
-pontos_de_perecia = 5
 metadata/_custom_type_script = "uid://dgku6scy6jkid"

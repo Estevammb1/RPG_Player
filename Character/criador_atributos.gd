@@ -5,7 +5,6 @@ extends VBoxContainer
 @onready var mais_forca: Button = $Forca/MaisForca
 @onready var quantidade_forca: Label = $Forca/QuantidadeForca
 @onready var menos_forca: Button = $Forca/MenosForca
-var quantidade_forca_text: int
 
 
 func _ready() -> void:
@@ -14,11 +13,11 @@ func _ready() -> void:
 
 
 func pressed_mais_forca() -> void:
-	if quantidade_forca_text < 4:
-		quantidade_forca_text += 1
-	quantidade_forca.text = str(quantidade_forca_text)
+	if personagem.forca < 4:
+		personagem.forca += 1
+	quantidade_forca.text = str(personagem.forca)
 
 func pressed_menos_forca() -> void:
-	if quantidade_forca_text > 0:
-		quantidade_forca_text -= 1
-	quantidade_forca.text = str(quantidade_forca_text)
+	if personagem.forca > 0:
+		personagem.forca -= 1
+	quantidade_forca.text = str(personagem.forca)

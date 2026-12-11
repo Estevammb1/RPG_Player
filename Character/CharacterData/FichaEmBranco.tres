@@ -6,11 +6,4 @@
 [resource]
 script = ExtResource("1_7hk1o")
 classe = ExtResource("1_32gbj")
-forca = 2
-agilidade = 2
-vigor = 4
-inteligencia = 2
-carisma = 2
-instinto = 2
-forca_de_vontade = 2
 metadata/_custom_type_script = "uid://k7un68a1acaq"

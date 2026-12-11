@@ -87,6 +87,7 @@ text = "Start"
 [node name="Atributos" type="VBoxContainer" parent="MainConteiner/TabContainer" unique_id=1005274503]
 layout_mode = 2
 script = ExtResource("2_ioj74")
+personagem = ExtResource("2_faoi0")
 metadata/_tab_index = 1
 
 [node name="Forca" type="HBoxContainer" parent="MainConteiner/TabContainer/Atributos" unique_id=1289438385]
