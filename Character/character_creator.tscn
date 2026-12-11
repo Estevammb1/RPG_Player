@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bqw6w3bmawcme"]
 
 [ext_resource type="Resource" uid="uid://cak7b2fudni78" path="res://Character/CharacterData/FichaEmBranco.tres" id="2_faoi0"]
+[ext_resource type="Script" uid="uid://c0wtgucxkke2x" path="res://Character/criador_atributos.gd" id="2_ioj74"]
 
 [sub_resource type="GDScript" id="GDScript_c1fp5"]
 script/source = "extends Control
@@ -10,13 +11,25 @@ script/source = "extends Control
 @export var referencia_da_nova_ficha: CharacterDataResource
 
 func _ready() -> void:
-	
-	CharacterManager.character_resource_data = referencia_da_nova_ficha
+	start_creating_button.connect(\"pressed\", _on_button_pressed)
+
 
 func _on_button_pressed() -> void:
-	CharacterManager.character_resource_data.nome = referencia_nome.text
-	SaveManager.salvar_ficha(referencia_da_nova_ficha)
-	print(CharacterManager.character_resource_data.nome)
+	var nome := referencia_nome.text.strip_edges()
+	if nome.is_empty():
+		push_warning(\"Digite o nome do personagem.\")
+		return
+
+	var ficha := referencia_da_nova_ficha.duplicate() as CharacterDataResource
+	ficha.id = \"\"
+	ficha.nome = nome
+	ficha.nivel = 1
+	ficha.vida_maxima = 16 + ficha.vigor * 3
+	ficha.vida_atual = ficha.vida_maxima
+
+	if SaveManager.salvar_ficha(ficha):
+		CharacterManager.character_resource_data = ficha
+		print(\"Ficha criada: \", ficha.nome, \" | PV: \", ficha.vida_atual)
 "
 
 [node name="CharacterCreator" type="Control" unique_id=1869737634 node_paths=PackedStringArray("start_creating_button", "referencia_nome")]
@@ -27,11 +40,11 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = SubResource("GDScript_c1fp5")
-start_creating_button = NodePath("EditarNome/Vbox/Button")
-referencia_nome = NodePath("EditarNome/Vbox/TextEdit")
+start_creating_button = NodePath("MainConteiner/TabContainer/Identidade/Vbox/Button")
+referencia_nome = NodePath("MainConteiner/TabContainer/Identidade/Vbox/TextEdit")
 referencia_da_nova_ficha = ExtResource("2_faoi0")
 
-[node name="EditarNome" type="CenterContainer" parent="." unique_id=317386834]
+[node name="MainConteiner" type="VBoxContainer" parent="." unique_id=1213326749]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -39,27 +52,146 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Vbox" type="VBoxContainer" parent="EditarNome" unique_id=1799021330]
+[node name="TabContainer" type="TabContainer" parent="MainConteiner" unique_id=528298245]
+layout_mode = 2
+size_flags_vertical = 3
+current_tab = 1
+
+[node name="Identidade" type="CenterContainer" parent="MainConteiner/TabContainer" unique_id=317386834]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 0
+
+[node name="Vbox" type="VBoxContainer" parent="MainConteiner/TabContainer/Identidade" unique_id=1799021330]
 layout_mode = 2
 
-[node name="FileDialog" type="FileDialog" parent="EditarNome/Vbox" unique_id=1347785808]
+[node name="FileDialog" type="FileDialog" parent="MainConteiner/TabContainer/Identidade/Vbox" unique_id=1347785808]
 oversampling_override = 1.0
 position = Vector2i(0, 36)
-visible = true
 access = 2
 
-[node name="Label" type="Label" parent="EditarNome/Vbox" unique_id=645830281]
+[node name="Label" type="Label" parent="MainConteiner/TabContainer/Identidade/Vbox" unique_id=645830281]
 custom_minimum_size = Vector2(150, 0)
 layout_mode = 2
 text = "Nome"
 horizontal_alignment = 1
 
-[node name="TextEdit" type="TextEdit" parent="EditarNome/Vbox" unique_id=1379819195]
+[node name="TextEdit" type="TextEdit" parent="MainConteiner/TabContainer/Identidade/Vbox" unique_id=1379819195]
 custom_minimum_size = Vector2(150, 25)
 layout_mode = 2
 
-[node name="Button" type="Button" parent="EditarNome/Vbox" unique_id=757822928]
+[node name="Button" type="Button" parent="MainConteiner/TabContainer/Identidade/Vbox" unique_id=757822928]
 layout_mode = 2
 text = "Start"
 
-[connection signal="pressed" from="EditarNome/Vbox/Button" to="." method="_on_button_pressed"]
+[node name="Atributos" type="VBoxContainer" parent="MainConteiner/TabContainer" unique_id=1005274503]
+layout_mode = 2
+script = ExtResource("2_ioj74")
+metadata/_tab_index = 1
+
+[node name="Forca" type="HBoxContainer" parent="MainConteiner/TabContainer/Atributos" unique_id=1289438385]
+layout_mode = 2
+
+[node name="Vigor" type="Label" parent="MainConteiner/TabContainer/Atributos/Forca" unique_id=1904254951]
+layout_mode = 2
+text = "Força"
+
+[node name="MenosForca" type="Button" parent="MainConteiner/TabContainer/Atributos/Forca" unique_id=1787486949]
+layout_mode = 2
+text = "-"
+
+[node name="QuantidadeForca" type="Label" parent="MainConteiner/TabContainer/Atributos/Forca" unique_id=531154071]
+layout_mode = 2
+text = "0"
+
+[node name="MaisForca" type="Button" parent="MainConteiner/TabContainer/Atributos/Forca" unique_id=89697497]
+layout_mode = 2
+text = "+"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MainConteiner/TabContainer/Atributos" unique_id=566667177]
+layout_mode = 2
+
+[node name="Vigor" type="Label" parent="MainConteiner/TabContainer/Atributos/HBoxContainer" unique_id=236989249]
+layout_mode = 2
+text = "Vigor"
+
+[node name="MenosVigor" type="Button" parent="MainConteiner/TabContainer/Atributos/HBoxContainer" unique_id=1617664707]
+layout_mode = 2
+text = "-"
+
+[node name="QuantidadeVigor" type="Label" parent="MainConteiner/TabContainer/Atributos/HBoxContainer" unique_id=1591678382]
+layout_mode = 2
+text = "2"
+
+[node name="MaisVigor" type="Button" parent="MainConteiner/TabContainer/Atributos/HBoxContainer" unique_id=713154016]
+layout_mode = 2
+text = "+"
+
+[node name="Vigor3" type="HBoxContainer" parent="MainConteiner/TabContainer/Atributos" unique_id=417147003]
+layout_mode = 2
+
+[node name="Vigor" type="Label" parent="MainConteiner/TabContainer/Atributos/Vigor3" unique_id=1324090191]
+layout_mode = 2
+text = "Vigor"
+
+[node name="MenosVigor" type="Button" parent="MainConteiner/TabContainer/Atributos/Vigor3" unique_id=627690985]
+layout_mode = 2
+text = "-"
+
+[node name="QuantidadeVigor" type="Label" parent="MainConteiner/TabContainer/Atributos/Vigor3" unique_id=513841727]
+layout_mode = 2
+text = "2"
+
+[node name="MaisVigor" type="Button" parent="MainConteiner/TabContainer/Atributos/Vigor3" unique_id=1479835156]
+layout_mode = 2
+text = "+"
+
+[node name="Vigor4" type="HBoxContainer" parent="MainConteiner/TabContainer/Atributos" unique_id=88359328]
+layout_mode = 2
+
+[node name="Vigor" type="Label" parent="MainConteiner/TabContainer/Atributos/Vigor4" unique_id=892249875]
+layout_mode = 2
+text = "Vigor"
+
+[node name="MenosVigor" type="Button" parent="MainConteiner/TabContainer/Atributos/Vigor4" unique_id=1528237198]
+layout_mode = 2
+text = "-"
+
+[node name="QuantidadeVigor" type="Label" parent="MainConteiner/TabContainer/Atributos/Vigor4" unique_id=1562748323]
+layout_mode = 2
+text = "2"
+
+[node name="MaisVigor" type="Button" parent="MainConteiner/TabContainer/Atributos/Vigor4" unique_id=1395654172]
+layout_mode = 2
+text = "+"
+
+[node name="Vigor5" type="HBoxContainer" parent="MainConteiner/TabContainer/Atributos" unique_id=1845142853]
+layout_mode = 2
+
+[node name="Vigor" type="Label" parent="MainConteiner/TabContainer/Atributos/Vigor5" unique_id=1902645674]
+layout_mode = 2
+text = "Vigor"
+
+[node name="MenosVigor" type="Button" parent="MainConteiner/TabContainer/Atributos/Vigor5" unique_id=380139581]
+layout_mode = 2
+text = "-"
+
+[node name="QuantidadeVigor" type="Label" parent="MainConteiner/TabContainer/Atributos/Vigor5" unique_id=1496857095]
+layout_mode = 2
+text = "2"
+
+[node name="MaisVigor" type="Button" parent="MainConteiner/TabContainer/Atributos/Vigor5" unique_id=884606556]
+layout_mode = 2
+text = "+"
+
+[node name="Rodape" type="HBoxContainer" parent="MainConteiner" unique_id=2137911441]
+layout_mode = 2
+alignment = 1
+
+[node name="Voltar" type="Button" parent="MainConteiner/Rodape" unique_id=631620242]
+layout_mode = 2
+text = "Voltar"
+
+[node name="Continuar" type="Button" parent="MainConteiner/Rodape" unique_id=76366941]
+layout_mode = 2
+text = "Continuar"
