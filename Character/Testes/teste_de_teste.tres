@@ -8,7 +8,7 @@ script = ExtResource("1_ykqia")
 base_do_teste = true
 quantidade_de_dados = 2
 faces_do_dado = 10
-atributo = 2
+atributo = 3
 metadata/_custom_type_script = "uid://ddihurdl2bt6q"
 
 [resource]

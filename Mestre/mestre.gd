@@ -32,9 +32,8 @@ func display_character_info(ficha: CharacterDataResource) -> void:
 	print("Classe: " + ficha.classe.name_da_classe)
 	print("Descricao: " + ficha.classe.descricao)
 
-
 func testar_roll_system() -> void:
-	var teste = RollSystem.rolar_teste(placeHolder_respice, teste_de_teste)
+	var teste = RollSystem.rolar_teste(placeHolder_respice, teste_de_teste, RollFormulaData.ModoTeste.DESVANTAGEM)
 	print(teste)
 	#var teste = AbilitySystem.executar_habilidade(placeHolder_respice, ataque_basico, test_espada_curta)
 	#print(teste)

@@ -5,6 +5,7 @@
 [ext_resource type="Resource" uid="uid://of8mf5vnv6g6" path="res://Character/Habilidade/Basics/ataque_basico.tres" id="3_rql07"]
 [ext_resource type="Resource" uid="uid://bhu1rqhn7pu0h" path="res://Character/Equipamento/ListaDeEquipamentoSimples/Espadas/espada_curta_simples.tres" id="4_rql07"]
 [ext_resource type="Resource" uid="uid://c0v64k183q8lh" path="res://Character/Testes/teste_de_teste.tres" id="5_rb4d3"]
+[ext_resource type="PackedScene" uid="uid://yo4j5lckoogx" path="res://Combate/menu_de_combate.tscn" id="6_yetei"]
 
 [node name="Mestre" type="Control" unique_id=1502409459 node_paths=PackedStringArray("file_explorer", "button", "texture", "teste_roll_system")]
 layout_mode = 3
@@ -31,7 +32,11 @@ file_mode = 0
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1959066038]
 position = Vector2(67, 60)
 
+[node name="MenuDeCombate" parent="." unique_id=1501298052 instance=ExtResource("6_yetei")]
+layout_mode = 1
+
 [node name="Button" type="Button" parent="." unique_id=974080639]
+visible = false
 layout_mode = 0
 offset_left = 401.0
 offset_top = 178.0
@@ -41,6 +46,7 @@ text = "Open File explorer
 "
 
 [node name="DisplayInfo" type="Button" parent="." unique_id=610795050]
+visible = false
 layout_mode = 0
 offset_left = 400.0
 offset_top = 489.0
@@ -50,6 +56,7 @@ text = "Display info
 "
 
 [node name="TesteRollSystem" type="Button" parent="." unique_id=962372808]
+visible = false
 layout_mode = 0
 offset_left = 319.0
 offset_top = 307.0
