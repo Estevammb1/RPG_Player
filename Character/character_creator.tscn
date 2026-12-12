@@ -7,6 +7,7 @@
 [ext_resource type="Script" uid="uid://dgku6scy6jkid" path="res://Character/Classes/character_class_data.gd" id="5_uicoi"]
 [ext_resource type="Resource" uid="uid://caugv5b3tqgef" path="res://Character/Classes/Cavaleiro/cavaleiro.tres" id="6_jrmcy"]
 [ext_resource type="Resource" uid="uid://8cdiwunc8a24" path="res://Character/Classes/ResourceClass/classe_guerreiro.tres" id="7_vvcrh"]
+[ext_resource type="Resource" uid="uid://bg2enyp3w0boe" path="res://Character/Classes/Feiticeiro/feiticeiro.tres" id="8_jrmcy"]
 
 [sub_resource type="GDScript" id="GDScript_c1fp5"]
 script/source = "extends Control
@@ -293,7 +294,7 @@ texto_descricao = NodePath("Classe/PanelContainer/MarginContainer/DescricaoClass
 lista_de_abilidades = NodePath("Classe/PanelContainer/MarginContainer/DescricaoClasse/ListaHabilidades/Reflexos Ageis")
 ladino = ExtResource("4_x3r8q")
 lista_de_classes = NodePath("Classe/SelecaoClasse")
-classes = Array[ExtResource("5_uicoi")]([ExtResource("4_x3r8q"), ExtResource("6_jrmcy"), ExtResource("7_vvcrh")])
+classes = Array[ExtResource("5_uicoi")]([ExtResource("4_x3r8q"), ExtResource("6_jrmcy"), ExtResource("7_vvcrh"), ExtResource("8_jrmcy")])
 metadata/_tab_index = 2
 
 [node name="Classe" type="HBoxContainer" parent="MainConteiner/TabContainer/Classe" unique_id=1502489212]
@@ -303,27 +304,6 @@ layout_mode = 2
 custom_minimum_size = Vector2(250, 0)
 layout_mode = 2
 theme_override_constants/separation = 10
-
-[node name="Ladino" type="Button" parent="MainConteiner/TabContainer/Classe/Classe/SelecaoClasse" unique_id=1209039464]
-layout_mode = 2
-text = "Ladino"
-
-[node name="Guerreiro" type="Button" parent="MainConteiner/TabContainer/Classe/Classe/SelecaoClasse" unique_id=1570149350]
-layout_mode = 2
-text = "Guerreiro"
-
-[node name="Cavaleiro" type="Button" parent="MainConteiner/TabContainer/Classe/Classe/SelecaoClasse" unique_id=737022892]
-layout_mode = 2
-text = "Cavaleiro
-"
-
-[node name="Patrulheiro" type="Button" parent="MainConteiner/TabContainer/Classe/Classe/SelecaoClasse" unique_id=946186855]
-layout_mode = 2
-text = "Patruleiro"
-
-[node name="Feticeiro" type="Button" parent="MainConteiner/TabContainer/Classe/Classe/SelecaoClasse" unique_id=2101251736]
-layout_mode = 2
-text = "Guerreiro"
 
 [node name="PanelContainer" type="PanelContainer" parent="MainConteiner/TabContainer/Classe/Classe" unique_id=1516896566]
 layout_mode = 2
@@ -356,11 +336,6 @@ layout_mode = 2
 [node name="Reflexos Ageis" type="Label" parent="MainConteiner/TabContainer/Classe/Classe/PanelContainer/MarginContainer/DescricaoClasse/ListaHabilidades" unique_id=122605990]
 layout_mode = 2
 text = "Reflexos Ageis - Passiva"
-autowrap_mode = 3
-
-[node name="Ataque de Oportunidade" type="Label" parent="MainConteiner/TabContainer/Classe/Classe/PanelContainer/MarginContainer/DescricaoClasse/ListaHabilidades" unique_id=1586968946]
-layout_mode = 2
-text = "Reflexos Ageis - Passiva "
 autowrap_mode = 3
 
 [node name="Rodape" type="HBoxContainer" parent="MainConteiner" unique_id=2137911441]
