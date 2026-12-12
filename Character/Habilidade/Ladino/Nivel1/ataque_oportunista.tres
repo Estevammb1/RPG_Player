@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="AbilityData" format=3 uid="uid://75t43kauar18"]
+
+[ext_resource type="Script" uid="uid://d3ajrr1jjvyio" path="res://Character/RollSystem/roll_formula_data.gd" id="1_d77ug"]
+[ext_resource type="Script" uid="uid://ddihurdl2bt6q" path="res://Character/RollSystem/roll_component_data.gd" id="2_4dq8c"]
+[ext_resource type="Script" uid="uid://dvwo7jhcw6nxo" path="res://Character/Habilidade/ability_data.gd" id="2_odpxs"]
+
+[sub_resource type="Resource" id="Resource_lxoq5"]
+script = ExtResource("2_4dq8c")
+tipo_de_dano = 2
+metadata/_custom_type_script = "uid://ddihurdl2bt6q"
+
+[sub_resource type="Resource" id="Resource_4dq8c"]
+script = ExtResource("1_d77ug")
+id = &"dano_extra_ataque_oportunista"
+nome = "Done Extra Ataque Oportunista"
+tipo_de_resultado = 1
+recebe_componentes_do_equipamento = true
+componentes = Array[ExtResource("2_4dq8c")]([SubResource("Resource_lxoq5")])
+metadata/_custom_type_script = "uid://d3ajrr1jjvyio"
+
+[resource]
+script = ExtResource("2_odpxs")
+rolagens = Array[ExtResource("1_d77ug")]([SubResource("Resource_4dq8c"), null])
+id = &"ataque_oportunista"
+nome = "Ataque Oportunista"
+descricao = "Ao acertar um alvo Vulnerável, causa o dano da arma + 1d6. Pode ser usado corpo a corpo ou à distância. À distância, exige alcance e posicionamento vantajoso. O alvo continua Vulnerável após o ataque."
+uso_de_equipamento = 2
+metadata/_custom_type_script = "uid://dvwo7jhcw6nxo"

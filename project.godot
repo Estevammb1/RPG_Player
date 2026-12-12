@@ -28,7 +28,12 @@ window/stretch/aspect="expand"
 [file_customization]
 
 folder_colors={
-"res://Character/": "red"
+"res://Character/": "red",
+"res://Combate/": "orange",
+"res://FirstMenu/": "yellow",
+"res://Global/": "green",
+"res://Mestre/": "teal",
+"res://SistemaDeSalve/": "blue"
 }
 
 [physics]

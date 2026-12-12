@@ -2,37 +2,64 @@
 
 [ext_resource type="Resource" uid="uid://cak7b2fudni78" path="res://Character/CharacterData/FichaEmBranco.tres" id="2_faoi0"]
 [ext_resource type="Script" uid="uid://c0wtgucxkke2x" path="res://Character/criador_atributos.gd" id="2_ioj74"]
+[ext_resource type="Script" uid="uid://jnn0rwunn0yl" path="res://Character/Menus/CriadorDePersonagem/classe.gd" id="3_ioj74"]
+[ext_resource type="Resource" uid="uid://dxildacn3wa6o" path="res://Character/Classes/Ladino/ladino.tres" id="4_x3r8q"]
+[ext_resource type="Script" uid="uid://dgku6scy6jkid" path="res://Character/Classes/character_class_data.gd" id="5_uicoi"]
+[ext_resource type="Resource" uid="uid://caugv5b3tqgef" path="res://Character/Classes/Cavaleiro/cavaleiro.tres" id="6_jrmcy"]
+[ext_resource type="Resource" uid="uid://8cdiwunc8a24" path="res://Character/Classes/ResourceClass/classe_guerreiro.tres" id="7_vvcrh"]
 
 [sub_resource type="GDScript" id="GDScript_c1fp5"]
 script/source = "extends Control
 
-@export var start_creating_button: Button
 @export var referencia_nome: TextEdit
 @export var referencia_da_nova_ficha: CharacterDataResource
+@export var abas: TabContainer
+@export var aba_atributos: AbaAtributos
+@export var botao_continuar: Button
+
+var ficha_em_edicao: CharacterDataResource
+
 
 func _ready() -> void:
-	start_creating_button.connect(\"pressed\", _on_button_pressed)
+	ficha_em_edicao = referencia_da_nova_ficha.duplicate(true) as CharacterDataResource
+	ficha_em_edicao.id = \"\"
+	ficha_em_edicao.nivel = 1
+
+	aba_atributos.configurar(ficha_em_edicao)
+	botao_continuar.pressed.connect(_ao_continuar)
+	abas.tab_changed.connect(_ao_mudar_aba)
+	_ao_mudar_aba(abas.current_tab)
 
 
-func _on_button_pressed() -> void:
+func _ao_continuar() -> void:
 	var nome := referencia_nome.text.strip_edges()
 	if nome.is_empty():
-		push_warning(\"Digite o nome do personagem.\")
+		abas.current_tab = 0
+		referencia_nome.grab_focus()
 		return
 
-	var ficha := referencia_da_nova_ficha.duplicate() as CharacterDataResource
-	ficha.id = \"\"
-	ficha.nome = nome
-	ficha.nivel = 1
+	ficha_em_edicao.nome = nome
+
+	if abas.get_current_tab_control() != aba_atributos:
+		abas.current_tab = abas.get_tab_idx_from_control(aba_atributos)
+		return
+
+	var ficha := ficha_em_edicao.duplicate(true) as CharacterDataResource
 	ficha.vida_maxima = 16 + ficha.vigor * 3
 	ficha.vida_atual = ficha.vida_maxima
 
 	if SaveManager.salvar_ficha(ficha):
 		CharacterManager.character_resource_data = ficha
-		print(\"Ficha criada: \", ficha.nome, \" | PV: \", ficha.vida_atual)
+		botao_continuar.disabled = true
+
+
+func _ao_mudar_aba(_indice: int) -> void:
+	botao_continuar.text = \"Continuar\"
+	if abas.get_current_tab_control() == aba_atributos:
+		botao_continuar.text = \"Criar personagem\"
 "
 
-[node name="CharacterCreator" type="Control" unique_id=1869737634 node_paths=PackedStringArray("start_creating_button", "referencia_nome")]
+[node name="CharacterCreator" type="Control" unique_id=1869737634 node_paths=PackedStringArray("referencia_nome", "abas", "aba_atributos", "botao_continuar")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -40,9 +67,11 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = SubResource("GDScript_c1fp5")
-start_creating_button = NodePath("MainConteiner/TabContainer/Identidade/Vbox/Button")
 referencia_nome = NodePath("MainConteiner/TabContainer/Identidade/Vbox/TextEdit")
 referencia_da_nova_ficha = ExtResource("2_faoi0")
+abas = NodePath("MainConteiner/TabContainer")
+aba_atributos = NodePath("MainConteiner/TabContainer/Atributos")
+botao_continuar = NodePath("MainConteiner/Rodape/Continuar")
 
 [node name="MainConteiner" type="VBoxContainer" parent="." unique_id=1213326749]
 layout_mode = 1
@@ -55,7 +84,7 @@ grow_vertical = 2
 [node name="TabContainer" type="TabContainer" parent="MainConteiner" unique_id=528298245]
 layout_mode = 2
 size_flags_vertical = 3
-current_tab = 1
+current_tab = 2
 
 [node name="Identidade" type="CenterContainer" parent="MainConteiner/TabContainer" unique_id=317386834]
 visible = false
@@ -84,106 +113,255 @@ layout_mode = 2
 layout_mode = 2
 text = "Start"
 
-[node name="Atributos" type="VBoxContainer" parent="MainConteiner/TabContainer" unique_id=1005274503]
+[node name="Atributos" type="VBoxContainer" parent="MainConteiner/TabContainer" unique_id=1005274503 node_paths=PackedStringArray("grid_atributos", "label_pontos_restantes")]
+visible = false
 layout_mode = 2
 script = ExtResource("2_ioj74")
-personagem = ExtResource("2_faoi0")
+grid_atributos = NodePath("MarginContainer/VBoxContainer/GridContainer")
+label_pontos_restantes = NodePath("MarginContainer/VBoxContainer/AtributosRestantes")
 metadata/_tab_index = 1
 
-[node name="Forca" type="HBoxContainer" parent="MainConteiner/TabContainer/Atributos" unique_id=1289438385]
+[node name="MarginContainer" type="MarginContainer" parent="MainConteiner/TabContainer/Atributos" unique_id=1460166046]
+layout_mode = 2
+theme_override_constants/margin_left = 25
+theme_override_constants/margin_top = 25
+theme_override_constants/margin_right = 25
+theme_override_constants/margin_bottom = 25
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MainConteiner/TabContainer/Atributos/MarginContainer" unique_id=1350493541]
 layout_mode = 2
 
-[node name="Vigor" type="Label" parent="MainConteiner/TabContainer/Atributos/Forca" unique_id=1904254951]
+[node name="AtributosRestantes" type="Label" parent="MainConteiner/TabContainer/Atributos/MarginContainer/VBoxContainer" unique_id=630259443]
+layout_mode = 2
+text = "Atributos Restantes 6"
+
+[node name="GridContainer" type="GridContainer" parent="MainConteiner/TabContainer/Atributos/MarginContainer/VBoxContainer" unique_id=1841983022]
+layout_mode = 2
+theme_override_constants/h_separation = 7
+theme_override_constants/v_separation = 8
+columns = 4
+
+[node name="Forca" type="Label" parent="MainConteiner/TabContainer/Atributos/MarginContainer/VBoxContainer/GridContainer" unique_id=1904254951]
 layout_mode = 2
 text = "Força"
 
-[node name="MenosForca" type="Button" parent="MainConteiner/TabContainer/Atributos/Forca" unique_id=1787486949]
+[node name="MenosForca" type="Button" parent="MainConteiner/TabContainer/Atributos/MarginContainer/VBoxContainer/GridContainer" unique_id=1787486949]
+custom_minimum_size = Vector2(32, 28)
 layout_mode = 2
 text = "-"
 
-[node name="QuantidadeForca" type="Label" parent="MainConteiner/TabContainer/Atributos/Forca" unique_id=531154071]
+[node name="QuantidadeForca" type="Label" parent="MainConteiner/TabContainer/Atributos/MarginContainer/VBoxContainer/GridContainer" unique_id=531154071]
+custom_minimum_size = Vector2(28, 0)
 layout_mode = 2
-text = "0"
+text = "1"
+horizontal_alignment = 1
 
-[node name="MaisForca" type="Button" parent="MainConteiner/TabContainer/Atributos/Forca" unique_id=89697497]
+[node name="MaisForca" type="Button" parent="MainConteiner/TabContainer/Atributos/MarginContainer/VBoxContainer/GridContainer" unique_id=89697497]
+custom_minimum_size = Vector2(32, 28)
 layout_mode = 2
 text = "+"
 
-[node name="HBoxContainer" type="HBoxContainer" parent="MainConteiner/TabContainer/Atributos" unique_id=566667177]
+[node name="Agilidade" type="Label" parent="MainConteiner/TabContainer/Atributos/MarginContainer/VBoxContainer/GridContainer" unique_id=236989249]
 layout_mode = 2
+text = "Agilidade"
 
-[node name="Vigor" type="Label" parent="MainConteiner/TabContainer/Atributos/HBoxContainer" unique_id=236989249]
+[node name="MenosAgilidade" type="Button" parent="MainConteiner/TabContainer/Atributos/MarginContainer/VBoxContainer/GridContainer" unique_id=1617664707]
+custom_minimum_size = Vector2(32, 28)
+layout_mode = 2
+text = "-"
+
+[node name="QuantidadeAgilidade" type="Label" parent="MainConteiner/TabContainer/Atributos/MarginContainer/VBoxContainer/GridContainer" unique_id=1591678382]
+custom_minimum_size = Vector2(28, 0)
+layout_mode = 2
+text = "1"
+horizontal_alignment = 1
+
+[node name="MaisAgilidade" type="Button" parent="MainConteiner/TabContainer/Atributos/MarginContainer/VBoxContainer/GridContainer" unique_id=713154016]
+custom_minimum_size = Vector2(32, 28)
+layout_mode = 2
+text = "+"
+
+[node name="Vigor2" type="Label" parent="MainConteiner/TabContainer/Atributos/MarginContainer/VBoxContainer/GridContainer" unique_id=1324090191]
 layout_mode = 2
 text = "Vigor"
 
-[node name="MenosVigor" type="Button" parent="MainConteiner/TabContainer/Atributos/HBoxContainer" unique_id=1617664707]
+[node name="MenosVigor" type="Button" parent="MainConteiner/TabContainer/Atributos/MarginContainer/VBoxContainer/GridContainer" unique_id=627690985]
+custom_minimum_size = Vector2(32, 28)
 layout_mode = 2
 text = "-"
 
-[node name="QuantidadeVigor" type="Label" parent="MainConteiner/TabContainer/Atributos/HBoxContainer" unique_id=1591678382]
+[node name="QuantidadeVigor" type="Label" parent="MainConteiner/TabContainer/Atributos/MarginContainer/VBoxContainer/GridContainer" unique_id=513841727]
+custom_minimum_size = Vector2(28, 0)
 layout_mode = 2
-text = "2"
+text = "1"
+horizontal_alignment = 1
 
-[node name="MaisVigor" type="Button" parent="MainConteiner/TabContainer/Atributos/HBoxContainer" unique_id=713154016]
+[node name="MaisVigor" type="Button" parent="MainConteiner/TabContainer/Atributos/MarginContainer/VBoxContainer/GridContainer" unique_id=1479835156]
+custom_minimum_size = Vector2(32, 28)
 layout_mode = 2
 text = "+"
 
-[node name="Vigor3" type="HBoxContainer" parent="MainConteiner/TabContainer/Atributos" unique_id=417147003]
+[node name="Inteligencia" type="Label" parent="MainConteiner/TabContainer/Atributos/MarginContainer/VBoxContainer/GridContainer" unique_id=1237009364]
 layout_mode = 2
+text = "Inteligencia"
 
-[node name="Vigor" type="Label" parent="MainConteiner/TabContainer/Atributos/Vigor3" unique_id=1324090191]
-layout_mode = 2
-text = "Vigor"
-
-[node name="MenosVigor" type="Button" parent="MainConteiner/TabContainer/Atributos/Vigor3" unique_id=627690985]
+[node name="MenosInteligencia" type="Button" parent="MainConteiner/TabContainer/Atributos/MarginContainer/VBoxContainer/GridContainer" unique_id=699088638]
+custom_minimum_size = Vector2(32, 28)
 layout_mode = 2
 text = "-"
 
-[node name="QuantidadeVigor" type="Label" parent="MainConteiner/TabContainer/Atributos/Vigor3" unique_id=513841727]
+[node name="QuantidadeInteligencia" type="Label" parent="MainConteiner/TabContainer/Atributos/MarginContainer/VBoxContainer/GridContainer" unique_id=1440961860]
+custom_minimum_size = Vector2(28, 0)
 layout_mode = 2
-text = "2"
+text = "1"
+horizontal_alignment = 1
 
-[node name="MaisVigor" type="Button" parent="MainConteiner/TabContainer/Atributos/Vigor3" unique_id=1479835156]
+[node name="MaisInteligencia" type="Button" parent="MainConteiner/TabContainer/Atributos/MarginContainer/VBoxContainer/GridContainer" unique_id=818895860]
+custom_minimum_size = Vector2(32, 28)
 layout_mode = 2
 text = "+"
 
-[node name="Vigor4" type="HBoxContainer" parent="MainConteiner/TabContainer/Atributos" unique_id=88359328]
+[node name="Carisma" type="Label" parent="MainConteiner/TabContainer/Atributos/MarginContainer/VBoxContainer/GridContainer" unique_id=876817655]
 layout_mode = 2
+text = "Carisma"
 
-[node name="Vigor" type="Label" parent="MainConteiner/TabContainer/Atributos/Vigor4" unique_id=892249875]
-layout_mode = 2
-text = "Vigor"
-
-[node name="MenosVigor" type="Button" parent="MainConteiner/TabContainer/Atributos/Vigor4" unique_id=1528237198]
+[node name="MenosCarisma" type="Button" parent="MainConteiner/TabContainer/Atributos/MarginContainer/VBoxContainer/GridContainer" unique_id=246053848]
+custom_minimum_size = Vector2(32, 28)
 layout_mode = 2
 text = "-"
 
-[node name="QuantidadeVigor" type="Label" parent="MainConteiner/TabContainer/Atributos/Vigor4" unique_id=1562748323]
+[node name="QuantidadeCarisma" type="Label" parent="MainConteiner/TabContainer/Atributos/MarginContainer/VBoxContainer/GridContainer" unique_id=768821967]
+custom_minimum_size = Vector2(28, 0)
 layout_mode = 2
-text = "2"
+text = "1"
+horizontal_alignment = 1
 
-[node name="MaisVigor" type="Button" parent="MainConteiner/TabContainer/Atributos/Vigor4" unique_id=1395654172]
+[node name="MaisCarisma" type="Button" parent="MainConteiner/TabContainer/Atributos/MarginContainer/VBoxContainer/GridContainer" unique_id=1914462098]
+custom_minimum_size = Vector2(32, 28)
 layout_mode = 2
 text = "+"
 
-[node name="Vigor5" type="HBoxContainer" parent="MainConteiner/TabContainer/Atributos" unique_id=1845142853]
+[node name="Instinto" type="Label" parent="MainConteiner/TabContainer/Atributos/MarginContainer/VBoxContainer/GridContainer" unique_id=1218959730]
 layout_mode = 2
+text = "Instinto"
 
-[node name="Vigor" type="Label" parent="MainConteiner/TabContainer/Atributos/Vigor5" unique_id=1902645674]
-layout_mode = 2
-text = "Vigor"
-
-[node name="MenosVigor" type="Button" parent="MainConteiner/TabContainer/Atributos/Vigor5" unique_id=380139581]
+[node name="MenosInstinto" type="Button" parent="MainConteiner/TabContainer/Atributos/MarginContainer/VBoxContainer/GridContainer" unique_id=6861218]
+custom_minimum_size = Vector2(32, 28)
 layout_mode = 2
 text = "-"
 
-[node name="QuantidadeVigor" type="Label" parent="MainConteiner/TabContainer/Atributos/Vigor5" unique_id=1496857095]
+[node name="QuantidadeInstinto" type="Label" parent="MainConteiner/TabContainer/Atributos/MarginContainer/VBoxContainer/GridContainer" unique_id=1236415287]
+custom_minimum_size = Vector2(28, 0)
 layout_mode = 2
-text = "2"
+text = "1"
+horizontal_alignment = 1
 
-[node name="MaisVigor" type="Button" parent="MainConteiner/TabContainer/Atributos/Vigor5" unique_id=884606556]
+[node name="MaisInstinto" type="Button" parent="MainConteiner/TabContainer/Atributos/MarginContainer/VBoxContainer/GridContainer" unique_id=1495023056]
+custom_minimum_size = Vector2(32, 28)
 layout_mode = 2
 text = "+"
+
+[node name="ForcaDeVontade" type="Label" parent="MainConteiner/TabContainer/Atributos/MarginContainer/VBoxContainer/GridContainer" unique_id=2022457199]
+layout_mode = 2
+text = "Força de Vontade"
+
+[node name="MenosForcaDeVontade" type="Button" parent="MainConteiner/TabContainer/Atributos/MarginContainer/VBoxContainer/GridContainer" unique_id=839659699]
+custom_minimum_size = Vector2(32, 28)
+layout_mode = 2
+text = "-"
+
+[node name="QuantidadeForcaDeVontade" type="Label" parent="MainConteiner/TabContainer/Atributos/MarginContainer/VBoxContainer/GridContainer" unique_id=1441276361]
+custom_minimum_size = Vector2(28, 0)
+layout_mode = 2
+text = "1"
+horizontal_alignment = 1
+
+[node name="MaisForcaDeVontade" type="Button" parent="MainConteiner/TabContainer/Atributos/MarginContainer/VBoxContainer/GridContainer" unique_id=960531820]
+custom_minimum_size = Vector2(32, 28)
+layout_mode = 2
+text = "+"
+
+[node name="Classe" type="MarginContainer" parent="MainConteiner/TabContainer" unique_id=1579567363 node_paths=PackedStringArray("nome_classe", "texto_descricao", "lista_de_abilidades", "lista_de_classes")]
+layout_mode = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+script = ExtResource("3_ioj74")
+nome_classe = NodePath("Classe/PanelContainer/MarginContainer/DescricaoClasse/NomeClasse")
+texto_descricao = NodePath("Classe/PanelContainer/MarginContainer/DescricaoClasse/TextoDescricao")
+lista_de_abilidades = NodePath("Classe/PanelContainer/MarginContainer/DescricaoClasse/ListaHabilidades/Reflexos Ageis")
+ladino = ExtResource("4_x3r8q")
+lista_de_classes = NodePath("Classe/SelecaoClasse")
+classes = Array[ExtResource("5_uicoi")]([ExtResource("4_x3r8q"), ExtResource("6_jrmcy"), ExtResource("7_vvcrh")])
+metadata/_tab_index = 2
+
+[node name="Classe" type="HBoxContainer" parent="MainConteiner/TabContainer/Classe" unique_id=1502489212]
+layout_mode = 2
+
+[node name="SelecaoClasse" type="VBoxContainer" parent="MainConteiner/TabContainer/Classe/Classe" unique_id=2010798017]
+custom_minimum_size = Vector2(250, 0)
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Ladino" type="Button" parent="MainConteiner/TabContainer/Classe/Classe/SelecaoClasse" unique_id=1209039464]
+layout_mode = 2
+text = "Ladino"
+
+[node name="Guerreiro" type="Button" parent="MainConteiner/TabContainer/Classe/Classe/SelecaoClasse" unique_id=1570149350]
+layout_mode = 2
+text = "Guerreiro"
+
+[node name="Cavaleiro" type="Button" parent="MainConteiner/TabContainer/Classe/Classe/SelecaoClasse" unique_id=737022892]
+layout_mode = 2
+text = "Cavaleiro
+"
+
+[node name="Patrulheiro" type="Button" parent="MainConteiner/TabContainer/Classe/Classe/SelecaoClasse" unique_id=946186855]
+layout_mode = 2
+text = "Patruleiro"
+
+[node name="Feticeiro" type="Button" parent="MainConteiner/TabContainer/Classe/Classe/SelecaoClasse" unique_id=2101251736]
+layout_mode = 2
+text = "Guerreiro"
+
+[node name="PanelContainer" type="PanelContainer" parent="MainConteiner/TabContainer/Classe/Classe" unique_id=1516896566]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="MarginContainer" type="MarginContainer" parent="MainConteiner/TabContainer/Classe/Classe/PanelContainer" unique_id=564551796]
+layout_mode = 2
+theme_override_constants/margin_left = 15
+theme_override_constants/margin_top = 15
+theme_override_constants/margin_right = 15
+theme_override_constants/margin_bottom = 15
+
+[node name="DescricaoClasse" type="VBoxContainer" parent="MainConteiner/TabContainer/Classe/Classe/PanelContainer/MarginContainer" unique_id=1010860643]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="NomeClasse" type="Label" parent="MainConteiner/TabContainer/Classe/Classe/PanelContainer/MarginContainer/DescricaoClasse" unique_id=1349373068]
+layout_mode = 2
+text = "Classe
+"
+
+[node name="TextoDescricao" type="Label" parent="MainConteiner/TabContainer/Classe/Classe/PanelContainer/MarginContainer/DescricaoClasse" unique_id=271104901]
+custom_minimum_size = Vector2(25, 0)
+layout_mode = 2
+autowrap_mode = 3
+
+[node name="ListaHabilidades" type="VBoxContainer" parent="MainConteiner/TabContainer/Classe/Classe/PanelContainer/MarginContainer/DescricaoClasse" unique_id=214828269]
+layout_mode = 2
+
+[node name="Reflexos Ageis" type="Label" parent="MainConteiner/TabContainer/Classe/Classe/PanelContainer/MarginContainer/DescricaoClasse/ListaHabilidades" unique_id=122605990]
+layout_mode = 2
+text = "Reflexos Ageis - Passiva"
+autowrap_mode = 3
+
+[node name="Ataque de Oportunidade" type="Label" parent="MainConteiner/TabContainer/Classe/Classe/PanelContainer/MarginContainer/DescricaoClasse/ListaHabilidades" unique_id=1586968946]
+layout_mode = 2
+text = "Reflexos Ageis - Passiva "
+autowrap_mode = 3
 
 [node name="Rodape" type="HBoxContainer" parent="MainConteiner" unique_id=2137911441]
 layout_mode = 2
