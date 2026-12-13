@@ -1,12 +1,14 @@
 class_name AbaClasse
 extends MarginContainer
 
+
+signal classe_alterada
+
 @export var nome_classe: Label
 @export var texto_descricao: Label
 @export var lista_de_abilidades: Label
 @export var lista_de_classes: VBoxContainer
 @export var classes: Array[CharacterClassData]
-
 var classe_atual_escolhida: CharacterClassData
 
 
@@ -44,6 +46,7 @@ func mostrar_descricao(classe: CharacterClassData) -> void:
 		lista_de_abilidades.text = "\n\n".join(linhas)
 		classe_atual_escolhida = classe
 	else : push_error("Houve um erro na hora de identificar essa classe")
+	classe_alterada.emit()
 
 
 func classe_escolhida() -> CharacterClassData:

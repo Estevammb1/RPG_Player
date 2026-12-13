@@ -7,4 +7,5 @@
 script = ExtResource("2_6c71q")
 name_da_classe = "Feiticeiro"
 descricao = "Taca magia"
+vida_base = 14
 metadata/_custom_type_script = "uid://dgku6scy6jkid"

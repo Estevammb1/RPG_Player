@@ -8,5 +8,6 @@
 script = ExtResource("2_c4y27")
 name_da_classe = "Cavaleiro"
 descricao = "Cara fida que bate muito"
+vida_base = 20
 abilities = Array[ExtResource("1_uv7jc")]([ExtResource("2_5mttl")])
 metadata/_custom_type_script = "uid://dgku6scy6jkid"

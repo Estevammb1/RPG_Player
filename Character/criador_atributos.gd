@@ -1,6 +1,8 @@
 class_name AbaAtributos
 extends VBoxContainer
 
+signal atributos_alterados
+
 const PONTOS_INICIAIS := 6
 const ATRIBUTO_MINIMO := 1
 const ATRIBUTO_MAXIMO := 4
@@ -49,6 +51,7 @@ func _ready() -> void:
 
 func configurar(ficha: CharacterDataResource) -> void:
 	ficha_em_edicao = ficha
+	atributos_alterados.emit()
 	_atualizar_tela()
 
 
@@ -82,3 +85,4 @@ func _atualizar_tela() -> void:
 		_botoes_mais[indice].disabled = (
 			valor >= ATRIBUTO_MAXIMO or pontos_restantes <= 0
 		)
+	atributos_alterados.emit()

@@ -9,5 +9,6 @@
 script = ExtResource("1_yvj7u")
 name_da_classe = "Ladino"
 descricao = "Um ladrao safado"
+vida_base = 15
 abilities = Array[ExtResource("1_1uqc4")]([ExtResource("2_v4563"), ExtResource("3_v4563")])
 metadata/_custom_type_script = "uid://dgku6scy6jkid"

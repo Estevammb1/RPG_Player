@@ -16,9 +16,9 @@ func _run() -> void:
 
 	# Cada linha: [descrição, resultado da função, resultado esperado]
 	var casos := [
-		["Vida: Vigor 3, vida_base 0", RegrasPersonagem.calcular_vida_maxima(3, 0), 25],
-		["Vida: Vigor 2, vida_base 4", RegrasPersonagem.calcular_vida_maxima(2, 4), 26],
-		["Vida: Vigor 1, vida_base 0", RegrasPersonagem.calcular_vida_maxima(1, 0), 19],
+		["Vida: Vigor 3, Cavaleiro (20)", RegrasPersonagem.calcular_vida_maxima(3, 20), 29],
+		["Vida: Vigor 2, Feiticeiro (14)", RegrasPersonagem.calcular_vida_maxima(2, 14), 20],
+		["Vida: Vigor 1, sem classe (0)", RegrasPersonagem.calcular_vida_maxima(1, 0), 3],
 		["Movimento: Agilidade 4", RegrasPersonagem.calcular_movimento(4), 9],
 		["Movimento: Agilidade 2", RegrasPersonagem.calcular_movimento(2), 7],
 		["Esquiva: Agilidade 1", RegrasPersonagem.calcular_esquiva(1), 10],
