@@ -1,23 +1,15 @@
+class_name AbaClasse
 extends MarginContainer
 
 @export var nome_classe: Label
 @export var texto_descricao: Label
 @export var lista_de_abilidades: Label
-@export var ladino: CharacterClassData
 @export var lista_de_classes: VBoxContainer
-
-
 @export var classes: Array[CharacterClassData]
 
+var classe_atual_escolhida: CharacterClassData
 
-const NOME_CLASSE: Array[StringName] = [
-	&"Ladino",
-	&"Guerreiro",
-	&"Cavaleiro",
-	&"Patrulheiro",
-	&"Feiticeiro"
-	
-]
+
 
 
 func _ready() -> void:
@@ -50,4 +42,9 @@ func mostrar_descricao(classe: CharacterClassData) -> void:
 				titulo += " - Passiva"
 			linhas.append(titulo + "\n" + habilidade.descricao)
 		lista_de_abilidades.text = "\n\n".join(linhas)
+		classe_atual_escolhida = classe
 	else : push_error("Houve um erro na hora de identificar essa classe")
+
+
+func classe_escolhida() -> CharacterClassData:
+	return classe_atual_escolhida

@@ -15,8 +15,12 @@ script/source = "extends Control
 @export var referencia_nome: TextEdit
 @export var referencia_da_nova_ficha: CharacterDataResource
 @export var abas: TabContainer
+@export var identidade: CenterContainer
+
+
 @export var aba_atributos: AbaAtributos
 @export var botao_continuar: Button
+@export var aba_classe: AbaClasse
 
 var ficha_em_edicao: CharacterDataResource
 
@@ -25,7 +29,6 @@ func _ready() -> void:
 	ficha_em_edicao = referencia_da_nova_ficha.duplicate(true) as CharacterDataResource
 	ficha_em_edicao.id = \"\"
 	ficha_em_edicao.nivel = 1
-
 	aba_atributos.configurar(ficha_em_edicao)
 	botao_continuar.pressed.connect(_ao_continuar)
 	abas.tab_changed.connect(_ao_mudar_aba)
@@ -35,18 +38,25 @@ func _ready() -> void:
 func _ao_continuar() -> void:
 	var nome := referencia_nome.text.strip_edges()
 	if nome.is_empty():
-		abas.current_tab = 0
+		abas.current_tab = abas.get_tab_idx_from_control(identidade)
 		referencia_nome.grab_focus()
 		return
-
 	ficha_em_edicao.nome = nome
-
-	if abas.get_current_tab_control() != aba_atributos:
+	if abas.current_tab == abas.get_tab_idx_from_control(identidade):
 		abas.current_tab = abas.get_tab_idx_from_control(aba_atributos)
 		return
-
+	if abas.current_tab == abas.get_tab_idx_from_control(aba_atributos):
+		abas.current_tab = abas.get_tab_idx_from_control(aba_classe)
+		return
+	if aba_classe.classe_escolhida() == null:
+		abas.current_tab = abas.get_tab_idx_from_control(aba_classe)
+		return
+	if aba_atributos.pontos_restantes != 0:
+		abas.current_tab = abas.get_tab_idx_from_control(aba_atributos)
+		return
 	var ficha := ficha_em_edicao.duplicate(true) as CharacterDataResource
-	ficha.vida_maxima = 16 + ficha.vigor * 3
+	ficha.classe = aba_classe.classe_escolhida()
+	ficha.vida_maxima = RegrasPersonagem.calcular_vida_maxima(ficha.vigor, ficha.classe.vida_base)
 	ficha.vida_atual = ficha.vida_maxima
 
 	if SaveManager.salvar_ficha(ficha):
@@ -56,11 +66,11 @@ func _ao_continuar() -> void:
 
 func _ao_mudar_aba(_indice: int) -> void:
 	botao_continuar.text = \"Continuar\"
-	if abas.get_current_tab_control() == aba_atributos:
+	if abas.get_current_tab_control() == aba_classe:
 		botao_continuar.text = \"Criar personagem\"
 "
 
-[node name="CharacterCreator" type="Control" unique_id=1869737634 node_paths=PackedStringArray("referencia_nome", "abas", "aba_atributos", "botao_continuar")]
+[node name="CharacterCreator" type="Control" unique_id=1869737634 node_paths=PackedStringArray("referencia_nome", "abas", "identidade", "aba_atributos", "botao_continuar", "aba_classe")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -71,8 +81,10 @@ script = SubResource("GDScript_c1fp5")
 referencia_nome = NodePath("MainConteiner/TabContainer/Identidade/Vbox/TextEdit")
 referencia_da_nova_ficha = ExtResource("2_faoi0")
 abas = NodePath("MainConteiner/TabContainer")
+identidade = NodePath("MainConteiner/TabContainer/Identidade")
 aba_atributos = NodePath("MainConteiner/TabContainer/Atributos")
 botao_continuar = NodePath("MainConteiner/Rodape/Continuar")
+aba_classe = NodePath("MainConteiner/TabContainer/Classe")
 
 [node name="MainConteiner" type="VBoxContainer" parent="." unique_id=1213326749]
 layout_mode = 1
@@ -292,7 +304,6 @@ script = ExtResource("3_ioj74")
 nome_classe = NodePath("Classe/PanelContainer/MarginContainer/DescricaoClasse/NomeClasse")
 texto_descricao = NodePath("Classe/PanelContainer/MarginContainer/DescricaoClasse/TextoDescricao")
 lista_de_abilidades = NodePath("Classe/PanelContainer/MarginContainer/DescricaoClasse/ListaHabilidades/Reflexos Ageis")
-ladino = ExtResource("4_x3r8q")
 lista_de_classes = NodePath("Classe/SelecaoClasse")
 classes = Array[ExtResource("5_uicoi")]([ExtResource("4_x3r8q"), ExtResource("6_jrmcy"), ExtResource("7_vvcrh"), ExtResource("8_jrmcy")])
 metadata/_tab_index = 2
