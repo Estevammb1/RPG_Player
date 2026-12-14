@@ -9,8 +9,9 @@ signal classe_alterada
 @export var lista_de_abilidades: Label
 @export var lista_de_classes: VBoxContainer
 @export var classes: Array[CharacterClassData]
-var classe_atual_escolhida: CharacterClassData
 
+var classe_atual_escolhida: CharacterClassData
+var recurso_da_classe_escolhida: RecursoDeClasseData
 
 
 
@@ -45,6 +46,7 @@ func mostrar_descricao(classe: CharacterClassData) -> void:
 			linhas.append(titulo + "\n" + habilidade.descricao)
 		lista_de_abilidades.text = "\n\n".join(linhas)
 		classe_atual_escolhida = classe
+		
 	else : push_error("Houve um erro na hora de identificar essa classe")
 	classe_alterada.emit()
 

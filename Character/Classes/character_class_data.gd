@@ -8,3 +8,4 @@ extends Resource
 @export var vida_base: int
 @export var pontos_de_perecia: int
 @export var abilities: Array[AbilityData]
+@export var recursos: Array[RecursoDeClasseData] = []

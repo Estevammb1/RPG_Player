@@ -2,10 +2,28 @@
 
 [ext_resource type="Script" uid="uid://dvwo7jhcw6nxo" path="res://Character/Habilidade/ability_data.gd" id="1_aad0l"]
 [ext_resource type="Script" uid="uid://dgku6scy6jkid" path="res://Character/Classes/character_class_data.gd" id="2_6c71q"]
+[ext_resource type="Script" uid="uid://d26s46vbidygh" path="res://Character/Classes/recurso_de_classe_data.gd" id="2_l02mi"]
+
+[sub_resource type="Resource" id="Resource_aesgk"]
+script = ExtResource("2_l02mi")
+id = &"reserva_arcana"
+nome = "Reserva Arcana"
+maximo = 3
+valor_inicial = 3
+metadata/_custom_type_script = "uid://d26s46vbidygh"
+
+[sub_resource type="Resource" id="Resource_fmfii"]
+script = ExtResource("2_l02mi")
+id = &"pontos_de_feiticeiro"
+nome = "Pontos De Feiticeiro"
+tipo = 2
+valor_inicial = 10
+metadata/_custom_type_script = "uid://d26s46vbidygh"
 
 [resource]
 script = ExtResource("2_6c71q")
 name_da_classe = "Feiticeiro"
 descricao = "Taca magia"
 vida_base = 14
+recursos = Array[ExtResource("2_l02mi")]([SubResource("Resource_aesgk"), SubResource("Resource_fmfii")])
 metadata/_custom_type_script = "uid://dgku6scy6jkid"

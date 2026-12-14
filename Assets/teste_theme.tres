@@ -1,0 +1,9 @@
+[gd_resource type="Theme" format=3 uid="uid://bqc4ni45ef4fg"]
+
+[ext_resource type="Texture2D" uid="uid://cob0b6xysj6fc" path="res://Assets/UI/Seamless dark graphite UI texture-2.png" id="1_0tvrm"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_2ekoi"]
+texture = ExtResource("1_0tvrm")
+
+[resource]
+TabContainer/styles/panel = SubResource("StyleBoxTexture_2ekoi")

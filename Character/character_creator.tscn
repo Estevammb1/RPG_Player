@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://bqw6w3bmawcme"]
 
+[ext_resource type="Theme" uid="uid://bqc4ni45ef4fg" path="res://Assets/teste_theme.tres" id="1_gkc5k"]
 [ext_resource type="Resource" uid="uid://cak7b2fudni78" path="res://Character/CharacterData/FichaEmBranco.tres" id="2_faoi0"]
 [ext_resource type="Script" uid="uid://c0wtgucxkke2x" path="res://Character/criador_atributos.gd" id="2_ioj74"]
 [ext_resource type="Script" uid="uid://jnn0rwunn0yl" path="res://Character/Menus/CriadorDePersonagem/classe.gd" id="3_ioj74"]
@@ -65,9 +66,9 @@ func _ao_continuar() -> void:
 		return
 	var ficha := ficha_em_edicao.duplicate(true) as CharacterDataResource
 	ficha.classe = aba_classe.classe_escolhida()
+	ficha.aplicar_recurso_da_classe(ficha.classe)
 	ficha.vida_maxima = RegrasPersonagem.calcular_vida_maxima(ficha.vigor, ficha.classe.vida_base)
 	ficha.vida_atual = ficha.vida_maxima
-
 	if SaveManager.salvar_ficha(ficha):
 		CharacterManager.character_resource_data = ficha
 		botao_continuar.disabled = true
@@ -86,6 +87,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme = ExtResource("1_gkc5k")
 script = SubResource("GDScript_c1fp5")
 referencia_nome = NodePath("MainConteiner/Conteudo/TabContainer/Identidade/Vbox/TextEdit")
 referencia_da_nova_ficha = ExtResource("2_faoi0")
@@ -109,6 +111,7 @@ layout_mode = 2
 size_flags_vertical = 3
 
 [node name="TabContainer" type="TabContainer" parent="MainConteiner/Conteudo" unique_id=528298245]
+z_index = -1
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
