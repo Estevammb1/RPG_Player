@@ -1,6 +1,13 @@
 class_name RollSystem
 extends RefCounted
 
+# Rola os dados do jogo. Recebe fórmulas/componentes e o personagem,
+# e devolve dicionários com tudo o que aconteceu (dados, atributo, total...).
+# Funções "static": chame direto, ex.: RollSystem.rolar_teste(...)
+
+
+# Devolve o valor do atributo do personagem (ex.: FORCA -> personagem.forca).
+# NENHUM (ou qualquer outro) devolve 0.
 static func obter_valor_do_atributo(
 	atributo: RollComponentData.Atributo,
 	personagem: CharacterDataResource
@@ -30,6 +37,7 @@ static func obter_valor_do_atributo(
 		_:
 			return 0
 
+# Rola UM componente: os dados + atributo + modificador fixo.
 static func rolar_componente(
 	componente: RollComponentData,
 	personagem: CharacterDataResource
@@ -37,6 +45,7 @@ static func rolar_componente(
 	var resultados_dos_dados: Array[int] = []
 	var total_dos_dados: int = 0
 
+	# Rola cada dado e vai somando.
 	for contador in range(componente.quantidade_de_dados):
 		var resultado: int = randi_range(1, componente.faces_do_dado)
 
@@ -65,11 +74,14 @@ static func rolar_componente(
 	}
 
 
+# Rola TODOS os componentes de uma fórmula (usado para dano/cura).
+# Além do total geral, separa os totais por tipo de dano.
 static func rolar_formula(
 	formula: RollFormulaData,
 	personagem: CharacterDataResource
 ) -> Dictionary:
 	var resultados_dos_componentes: Array[Dictionary] = []
+	# Chave = tipo de dano, valor = soma daquele tipo. Ex.: {CORTANTE: 7, FOGO: 3}
 	var totais_por_tipo: Dictionary = {}
 	var total_geral: int = 0
 
@@ -87,6 +99,7 @@ static func rolar_formula(
 
 		var tipo_de_dano: int = resultado["tipo_de_dano"]
 
+		# Primeira vez desse tipo: cria a entrada com 0 antes de somar.
 		if not totais_por_tipo.has(tipo_de_dano):
 			totais_por_tipo[tipo_de_dano] = 0
 
@@ -102,18 +115,21 @@ static func rolar_formula(
 		"total_geral": total_geral
 	}
 
+# Transforma o número de um enum no nome dele. Ex.: 1 -> "CORTANTE".
 static func obter_nome_do_enum(
 	enum_dados: Dictionary,
 	valor: int
 ) -> String:
 	var nome = enum_dados.find_key(valor)
-	
+
 	if nome == null:
 		return "DESCONHECIDO"
-	
+
 	return str(nome)
 
 
+# Rola um TESTE (ex.: acerto). O componente marcado como base_do_teste
+# recebe vantagem/desvantagem; os outros são rolados normalmente.
 static func rolar_teste(
 	personagem: CharacterDataResource,
 	formula: RollFormulaData,
@@ -149,6 +165,8 @@ static func rolar_teste(
 	}
 
 
+# Rola o componente principal do teste aplicando vantagem/desvantagem:
+# rola um dado extra e descarta o menor (vantagem) ou o maior (desvantagem).
 static func rolar_componente_base_do_teste(
 	componente: RollComponentData,
 	personagem: CharacterDataResource,
@@ -164,6 +182,7 @@ static func rolar_componente_base_do_teste(
 		dados_rolados.append(dado_extra)
 		dados_mantidos.append(dado_extra)
 
+		# Vantagem descarta o menor; desvantagem descarta o maior.
 		var descartado: int = dados_mantidos.min()
 		if modo == RollFormulaData.ModoTeste.DESVANTAGEM:
 			descartado = dados_mantidos.max()

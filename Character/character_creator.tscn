@@ -15,8 +15,13 @@
 script/source = "
 extends Control
 
+# Tela de CRIAÇÃO DE PERSONAGEM.
+# Coordena as abas (Identidade, Atributos, Classe) e o painel de status,
+# valida tudo e salva a ficha nova.
+
 
 @export var referencia_nome: TextEdit
+# Ficha em branco usada como ponto de partida (é copiada, nunca alterada).
 @export var referencia_da_nova_ficha: CharacterDataResource
 @export var abas: TabContainer
 @export var identidade: CenterContainer
@@ -26,13 +31,16 @@ extends Control
 @export var botao_continuar: Button
 @export var aba_classe: AbaClasse
 
+# A ficha sendo montada enquanto o jogador mexe nas abas.
 var ficha_em_edicao: CharacterDataResource
 
 
 func _ready() -> void:
+	# Cópia da ficha em branco, para não estragar o arquivo original.
 	ficha_em_edicao = referencia_da_nova_ficha.duplicate(true) as CharacterDataResource
 	ficha_em_edicao.id = \"\"
 	ficha_em_edicao.nivel = 1
+	# Conecta os sinais ANTES de configurar, para o painel já receber o primeiro aviso.
 	aba_atributos.atributos_alterados.connect(atualizar_info)
 	aba_classe.classe_alterada.connect(atualizar_info)
 	aba_atributos.configurar(ficha_em_edicao)
@@ -41,39 +49,49 @@ func _ready() -> void:
 	_ao_mudar_aba(abas.current_tab)
 
 
+# Chamada quando atributos ou classe mudam: atualiza o painel de status.
 func atualizar_info() -> void:
 	painel_status.atualizar(ficha_em_edicao, aba_classe.classe_atual_escolhida)
 
 
+# Botão do rodapé. Nas primeiras abas, avança para a próxima.
+# Na aba Classe, valida tudo e cria o personagem.
+# Cada if com return é uma checagem: se falhar, leva o jogador à aba do problema.
 func _ao_continuar() -> void:
+	# strip_edges tira espaços do começo e do fim.
 	var nome := referencia_nome.text.strip_edges()
 	if nome.is_empty():
 		abas.current_tab = abas.get_tab_idx_from_control(identidade)
 		referencia_nome.grab_focus()
 		return
 	ficha_em_edicao.nome = nome
+	# Avança uma aba por clique: Identidade -> Atributos -> Classe.
 	if abas.current_tab == abas.get_tab_idx_from_control(identidade):
 		abas.current_tab = abas.get_tab_idx_from_control(aba_atributos)
 		return
 	if abas.current_tab == abas.get_tab_idx_from_control(aba_atributos):
 		abas.current_tab = abas.get_tab_idx_from_control(aba_classe)
 		return
+	# Daqui para baixo estamos na aba Classe: validações finais.
 	if aba_classe.classe_escolhida() == null:
 		abas.current_tab = abas.get_tab_idx_from_control(aba_classe)
 		return
 	if aba_atributos.pontos_restantes != 0:
 		abas.current_tab = abas.get_tab_idx_from_control(aba_atributos)
 		return
+	# Tudo certo: monta a ficha final (classe, recursos e vida) e salva.
 	var ficha := ficha_em_edicao.duplicate(true) as CharacterDataResource
 	ficha.classe = aba_classe.classe_escolhida()
 	ficha.aplicar_recurso_da_classe(ficha.classe)
 	ficha.vida_maxima = RegrasPersonagem.calcular_vida_maxima(ficha.vigor, ficha.classe.vida_base)
 	ficha.vida_atual = ficha.vida_maxima
 	if SaveManager.salvar_ficha(ficha):
+		# Vira o personagem ativo e trava o botão para não criar duas vezes.
 		CharacterManager.character_resource_data = ficha
 		botao_continuar.disabled = true
 
 
+# Troca o texto do botão: Criar personagem na aba Classe, Continuar nas outras.
 func _ao_mudar_aba(_indice: int) -> void:
 	botao_continuar.text = \"Continuar\"
 	if abas.get_current_tab_control() == aba_classe:

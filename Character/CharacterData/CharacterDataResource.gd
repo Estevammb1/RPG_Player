@@ -1,13 +1,19 @@
 class_name CharacterDataResource
 extends Resource
 
+# A FICHA de um personagem: guarda tudo o que é dele.
+# É salva em arquivo (.tres) pelo SaveManager e carregada de volta depois.
+
 
 @export_category("Character Info")
+# Onde está salva a imagem do personagem (preenchido pelo SaveManager).
 @export var caminho_da_imagem: String = ""
+# Identificador único da ficha; também é o nome do arquivo salvo.
 @export var id: String = ""
 @export var nome: String
 @export var nivel: int
 @export var experiencia: int
+# A classe escolhida (Cavaleiro, Guerreiro...). Define vida base e recursos.
 @export var classe: CharacterClassData
 
 @export_category("Character Numbers")
@@ -22,6 +28,7 @@ extends Resource
 @export var recursos_atuais: Dictionary[StringName, int] = {}
 
 @export_category("Character Abilities")
+# Os 7 atributos. Na criação, cada um começa em 1 e vai até 4.
 @export var forca: int
 @export var agilidade: int
 @export var vigor: int
@@ -31,8 +38,10 @@ extends Resource
 @export var forca_de_vontade: int
 
 
+# Copia os recursos da classe (Stamina, Ímpeto...) para os dicionários da ficha.
+# O máximo vem do "maximo" e o valor atual começa no "valor_inicial".
 func aplicar_recurso_da_classe(classe_escolhida: CharacterClassData) -> void:
-	if classe_escolhida ==  null:
+	if classe_escolhida == null:
 		return
 	for recurso in classe_escolhida.recursos:
 		recursos_maximos[recurso.id] = recurso.maximo

@@ -19,6 +19,5 @@ id = &"ataque_basico"
 nome = "Ataque Basico"
 descricao = "Disfere um golpe com o equipamento princeipal."
 uso_de_equipamento = 1
-recurso_utilizado = &"null"
 exige_acerto = true
 metadata/_custom_type_script = "uid://dvwo7jhcw6nxo"

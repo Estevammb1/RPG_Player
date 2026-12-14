@@ -1,8 +1,13 @@
 extends Node
 
+# Autoload (global): acessível de qualquer script como SaveManager.
+# Salva e carrega fichas e imagens de personagens no disco.
+# "user://" é uma pasta do próprio jogo no computador do jogador.
+
 const PASTA_FICHAS := "user://characters"
 const PASTA_IMAGEM_PERSONAGEM := "user://characters/images"
 
+# Ao iniciar o jogo, cria as pastas se ainda não existirem.
 func _ready() -> void:
 	garantir_pasta(PASTA_FICHAS)
 	garantir_pasta(PASTA_IMAGEM_PERSONAGEM)
@@ -17,6 +22,7 @@ func garantir_pasta(caminho) -> void:
 			push_error("Não foi possível criar a pasta referente ao caminho: ." + caminho)
 
 # salva a imagem de um personagem em formato png com o id no nome para indentificar
+# Devolve true se deu certo.
 func salvar_imagem(ficha: CharacterDataResource, imagem: Image) -> bool:
 	if ficha.id.is_empty():
 		ficha.id =  gerar_id()
@@ -30,6 +36,8 @@ func salvar_imagem(ficha: CharacterDataResource, imagem: Image) -> bool:
 
 
 ## Salvar Fichas
+## Salva a ficha como <id>.tres. Gera um id se ela ainda não tiver.
+## Devolve true se deu certo.
 func salvar_ficha(ficha: CharacterDataResource) -> bool:
 	if ficha.id.is_empty():
 		ficha.id = gerar_id()
@@ -45,11 +53,13 @@ func salvar_ficha(ficha: CharacterDataResource) -> bool:
 
 
 # gera o id das fichas
+# Formato: <horário atual>_<número aleatório>, para nunca repetir.
 func gerar_id() -> String:
 	return str(Time.get_unix_time_from_system()) + "_" + str(randf_range(0, 999999))
 
 
 ## carrega as fichas dentro da pasta
+## Lê todos os arquivos .tres da pasta e devolve a lista de fichas.
 func carregar_fichas() -> Array[CharacterDataResource]:
 	var fichas: Array[CharacterDataResource] = []
 	var pasta := DirAccess.open(PASTA_FICHAS)
@@ -59,6 +69,7 @@ func carregar_fichas() -> Array[CharacterDataResource]:
 		return fichas
 
 	for nome_arquivo in pasta.get_files():
+		# Pula arquivos que não são fichas.
 		if nome_arquivo.get_extension() != "tres":
 			continue
 
