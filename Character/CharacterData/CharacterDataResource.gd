@@ -5,6 +5,20 @@ extends Resource
 # É salva em arquivo (.tres) pelo SaveManager e carregada de volta depois.
 
 
+# Os lugares onde um equipamento pode ser vestido.
+# Diferente de EquipmentData.Tipo: um ACESSORIO pode ir em ACESSORIO_1 ou _2.
+enum Slot {
+	MAO_PRINCIPAL,
+	MAO_SECUNDARIA,
+	ARMADURA,
+	BOTAS,
+	CAPACETE,
+	LUVAS,
+	ACESSORIO_1,
+	ACESSORIO_2,
+}
+
+
 @export_category("Character Info")
 # Onde está salva a imagem do personagem (preenchido pelo SaveManager).
 @export var caminho_da_imagem: String = ""
@@ -36,6 +50,31 @@ extends Resource
 @export var carisma: int
 @export var instinto: int
 @export var forca_de_vontade: int
+
+@export_category("Character Equipment")
+# Um campo por slot. null = slot vazio.
+@export var mao_principal: EquipmentData
+@export var mao_secundaria: EquipmentData
+@export var armadura: EquipmentData
+@export var botas: EquipmentData
+@export var capacete: EquipmentData
+@export var luvas: EquipmentData
+@export var acessorio_1: EquipmentData
+@export var acessorio_2: EquipmentData
+
+
+# Devolve uma lista só com os itens equipados (sem os slots vazios).
+# Usada pelo GerenciadorDeEquipamento para percorrer tudo de uma vez.
+func equipamentos_equipados() -> Array[EquipmentData]:
+	var lista_de_equipamentos: Array[EquipmentData]
+	var todos_os_slots := [mao_principal, mao_secundaria, armadura, botas, capacete, luvas, acessorio_1, acessorio_2]
+	for encaixe in todos_os_slots:
+		if encaixe == null:
+			continue
+		if encaixe.tipo == EquipmentData.Tipo.NENHUM:
+			push_error("Equipamento sem tipo no personagem : " + nome + " Equipamento: " + encaixe.nome)
+		lista_de_equipamentos.append(encaixe)
+	return lista_de_equipamentos
 
 
 # Copia os recursos da classe (Stamina, Ímpeto...) para os dicionários da ficha.
