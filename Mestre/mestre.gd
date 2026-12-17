@@ -38,8 +38,7 @@ func print_file(caminho) -> void:
 
 # Imprime no Output a classe e a descrição da ficha.
 func display_character_info(ficha: CharacterDataResource) -> void:
-	print("Classe: " + ficha.classe.name_da_classe)
-	print("Descricao: " + ficha.classe.descricao)
+	pass
 
 # Rola um teste com desvantagem e imprime o resultado no Output.
 func testar_roll_system() -> void:

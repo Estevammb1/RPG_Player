@@ -1,9 +1,9 @@
 [gd_scene format=3 uid="uid://yo4j5lckoogx"]
 
 [ext_resource type="Script" uid="uid://c8bquxgydjwv7" path="res://Combate/menu_de_combate.gd" id="1_rphjc"]
-[ext_resource type="Resource" uid="uid://cak7b2fudni78" path="res://Character/CharacterData/FichaEmBranco.tres" id="2_4igh4"]
+[ext_resource type="Resource" uid="uid://dhrcoc64vntvh" path="res://Character/Testes/ficha_teste.tres" id="2_4igh4"]
 [ext_resource type="Resource" uid="uid://bhu1rqhn7pu0h" path="res://Character/Equipamento/ListaDeEquipamentoSimples/Espadas/espada_curta_simples.tres" id="3_2xyv2"]
-[ext_resource type="Resource" uid="uid://of8mf5vnv6g6" path="res://Character/Habilidade/Basics/ataque_basico.tres" id="4_pu8cs"]
+[ext_resource type="Resource" uid="uid://dxk20dlt2tujj" path="res://Character/Habilidade/Guerreiro/golpe_debilitante.tres" id="4_4igh4"]
 [ext_resource type="Resource" uid="uid://c0v64k183q8lh" path="res://Character/Testes/teste_de_teste.tres" id="5_6xknj"]
 
 [node name="MenuDeCombate" type="Control" unique_id=1501298052]
@@ -16,7 +16,7 @@ grow_vertical = 2
 script = ExtResource("1_rphjc")
 personagem = ExtResource("2_4igh4")
 arma = ExtResource("3_2xyv2")
-abilidade = ExtResource("4_pu8cs")
+abilidade = ExtResource("4_4igh4")
 formula_de_acerto = ExtResource("5_6xknj")
 
 [node name="TestarAcerto" type="Button" parent="." unique_id=767441720]

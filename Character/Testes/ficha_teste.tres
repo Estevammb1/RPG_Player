@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="CharacterDataResource" format=3 uid="uid://dhrcoc64vntvh"]
+
+[ext_resource type="Script" uid="uid://k7un68a1acaq" path="res://Character/CharacterData/CharacterDataResource.gd" id="1_dh4s6"]
+[ext_resource type="Resource" uid="uid://8cdiwunc8a24" path="res://Character/Classes/ResourceClass/classe_guerreiro.tres" id="1_vvmig"]
+
+[resource]
+script = ExtResource("1_dh4s6")
+nome = "Teri"
+classe = ExtResource("1_vvmig")
+recursos_atuais = Dictionary[StringName, int]({
+&"impeto": 2
+})
+forca = 1
+agilidade = 1
+vigor = 1
+inteligencia = 1
+carisma = 1
+instinto = 1
+forca_de_vontade = 1
+metadata/_custom_type_script = "uid://k7un68a1acaq"

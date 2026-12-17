@@ -38,12 +38,12 @@ func causar_o_dano() -> void:
 	if abilidade == null:
 		push_warning("Preencha a habilidade no Inspector.")
 		return
-
-	var resultado := AbilitySystem.executar_habilidade(personagem, abilidade, arma)
-	if resultado.is_empty():
-		return
-
-	print("Resultado do dano: ", resultado)
+	if AbilitySystem.iniciar_habilidade(personagem, abilidade, arma):
+		var resultado := AbilitySystem.executar_habilidade(personagem, abilidade, arma)
+		if resultado.is_empty():
+			return
+		print("Resultado do dano: ", resultado)
+		print(personagem.recursos_atuais)
 	_definir_ataque_pendente(false)
 
 func errou_o_ataque() -> void:

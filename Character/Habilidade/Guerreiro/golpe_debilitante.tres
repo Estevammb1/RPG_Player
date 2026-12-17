@@ -11,18 +11,12 @@ atributo = 1
 tipo_de_dano = 3
 metadata/_custom_type_script = "uid://ddihurdl2bt6q"
 
-[sub_resource type="Resource" id="Resource_upk5m"]
-script = ExtResource("2_ewj4e")
-quantidade_de_dados = 2
-faces_do_dado = 4
-tipo_de_dano = 4
-metadata/_custom_type_script = "uid://ddihurdl2bt6q"
-
 [sub_resource type="Resource" id="Resource_3c5fo"]
 script = ExtResource("1_hsp05")
+id = &"golpe_debilitante"
 nome = "Golpe Debilitante"
 tipo_de_resultado = 1
-componentes = Array[ExtResource("2_ewj4e")]([SubResource("Resource_3mwmf"), SubResource("Resource_upk5m")])
+componentes = Array[ExtResource("2_ewj4e")]([SubResource("Resource_3mwmf")])
 metadata/_custom_type_script = "uid://d3ajrr1jjvyio"
 
 [resource]

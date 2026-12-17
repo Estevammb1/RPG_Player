@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bsx86weiaa3or"]
 
 [ext_resource type="Script" uid="uid://cti1rl47e3xbg" path="res://Mestre/mestre.gd" id="1_8yn5b"]
-[ext_resource type="Resource" uid="uid://cak7b2fudni78" path="res://Character/CharacterData/FichaEmBranco.tres" id="2_8opix"]
+[ext_resource type="Resource" uid="uid://dhrcoc64vntvh" path="res://Character/Testes/ficha_teste.tres" id="2_yetei"]
 [ext_resource type="Resource" uid="uid://of8mf5vnv6g6" path="res://Character/Habilidade/Basics/ataque_basico.tres" id="3_rql07"]
 [ext_resource type="Resource" uid="uid://bhu1rqhn7pu0h" path="res://Character/Equipamento/ListaDeEquipamentoSimples/Espadas/espada_curta_simples.tres" id="4_rql07"]
 [ext_resource type="Resource" uid="uid://c0v64k183q8lh" path="res://Character/Testes/teste_de_teste.tres" id="5_rb4d3"]
@@ -18,7 +18,7 @@ script = ExtResource("1_8yn5b")
 file_explorer = NodePath("FileDialog")
 button = NodePath("Button")
 texture = NodePath("Sprite2D")
-placeHolder_respice = ExtResource("2_8opix")
+placeHolder_respice = ExtResource("2_yetei")
 teste_roll_system = NodePath("TesteRollSystem")
 ataque_basico = ExtResource("3_rql07")
 test_espada_curta = ExtResource("4_rql07")

@@ -46,3 +46,23 @@ func aplicar_recurso_da_classe(classe_escolhida: CharacterClassData) -> void:
 	for recurso in classe_escolhida.recursos:
 		recursos_maximos[recurso.id] = recurso.maximo
 		recursos_atuais[recurso.id] = recurso.valor_inicial
+
+
+func pode_gastar_recurso(id: StringName, quantidade: int) -> bool:
+	if id.is_empty():
+		return true
+	if quantidade <= 0:
+		return true
+	if recursos_atuais.has(id) and recursos_atuais[id] >= quantidade:
+		return true
+	else: 
+		print("Recurso insuficiente: " + id)
+		return false
+
+func gastar_recurso(id: StringName, quantidade: int) -> void:
+	if id.is_empty():
+		return
+	if quantidade <= 0:
+		return
+	if pode_gastar_recurso(id, quantidade):
+		recursos_atuais[id] -= quantidade

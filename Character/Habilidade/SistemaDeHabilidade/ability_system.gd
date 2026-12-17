@@ -6,6 +6,22 @@ extends RefCounted
 # Funções "static": chame direto, ex.: AbilitySystem.executar_habilidade(...)
 
 
+static func iniciar_habilidade(
+	personagem: CharacterDataResource,
+	habilidade: AbilityData,
+	equipamento: EquipmentData = null
+) -> bool:
+	# 2. Valida como a habilidade utiliza equipamento.
+	if habilidade.uso_de_equipamento == AbilityData.UsoEquipamento.OBRIGATORIO:
+		if equipamento == null:
+			print("Essa habilidade exige um equipamento.")
+			return false
+	if not personagem.pode_gastar_recurso(habilidade.recurso_utilizado, habilidade.custo):
+		return false
+	else:
+		personagem.gastar_recurso(habilidade.recurso_utilizado, habilidade.custo)
+		return true
+
 # Executa uma habilidade e devolve um dicionário com id, nome e os resultados.
 # Devolve {} (vazio) se a habilidade não puder ser usada.
 static func executar_habilidade(
@@ -13,26 +29,18 @@ static func executar_habilidade(
 	habilidade: AbilityData,
 	equipamento: EquipmentData = null
 ) -> Dictionary:
-
+	
 	var componentes_de_dano_finais: Array[RollComponentData] = []
 	var rolagens_finais: Array[RollFormulaData] = []
 
-
-	# 1. Valida como a habilidade utiliza equipamento.
+	# 2. Valida como a habilidade utiliza equipamento.
 	match habilidade.uso_de_equipamento:
-		AbilityData.UsoEquipamento.OBRIGATORIO:
-			if equipamento == null:
-				print("Essa habilidade exige um equipamento.")
-				return {}
-
 		AbilityData.UsoEquipamento.NAO_USA:
 			equipamento = null
 
-		AbilityData.UsoEquipamento.OPCIONAL:
-			pass
 
 
-	# 2. Prepara os componentes do equipamento, caso exista.
+	# 3. Prepara os componentes do equipamento, caso exista.
 	if equipamento != null:
 		for componente_original in equipamento.componentes_de_dano:
 			# Trabalha numa CÓPIA para não alterar o arquivo original da arma.
@@ -70,7 +78,7 @@ static func executar_habilidade(
 
 			componentes_de_dano_finais.append(componente_copia)
 
-	# 3. Copia as fórmulas próprias da habilidade.
+	# 4. Copia as fórmulas próprias da habilidade.
 	for formula_original in habilidade.rolagens:
 		var formula_copia := (
 			formula_original.duplicate(true) as RollFormulaData
@@ -83,7 +91,7 @@ static func executar_habilidade(
 			)
 
 		rolagens_finais.append(formula_copia)
-	# 4. Executa cada fórmula de rolagens_finais no RollSystem.
+	# 5. Executa cada fórmula de rolagens_finais no RollSystem.
 	var resultados_finais: Array[Dictionary] = []
 
 	for formula_final in rolagens_finais:
