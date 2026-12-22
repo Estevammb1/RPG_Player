@@ -62,7 +62,7 @@ static func executar_habilidade(
 
 				EquipmentData.Afinidade.ACUIDADE:
 					# Usa o maior entre Força e Agilidade.
-					if personagem.forca >= personagem.agilidade:
+					if RollSystem.obter_valor_do_atributo(RollComponentData.Atributo.FORCA, personagem) >= RollSystem.obter_valor_do_atributo(RollComponentData.Atributo.AGILIDADE, personagem):
 						componente_copia.atributo = (
 							RollComponentData.Atributo.FORCA
 						)

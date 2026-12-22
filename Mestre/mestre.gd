@@ -16,7 +16,8 @@ extends Control
 @export var teste_de_teste: RollFormulaData
 
 func _ready() -> void:
-	$RichTextLabel.text = "Seu dano: " + RegrasUI.colorir("4 de dano de fogo", Color.ORANGE_RED)
+	var resultado := RollSystem.rolar_teste(placeHolder_respice, teste_de_teste, RollFormulaData.ModoTeste.DESVANTAGEM)
+	$RichTextLabel.text = RegrasUI.descrever_teste(resultado)
 	teste_roll_system.pressed.connect(testar_roll_system)
 	button.pressed.connect(open_file_explorer)
 	file_explorer.file_selected.connect(print_file)

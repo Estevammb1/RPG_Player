@@ -8,13 +8,22 @@ script = ExtResource("1_ykqia")
 base_do_teste = true
 quantidade_de_dados = 2
 faces_do_dado = 10
-atributo = 3
+atributo = 1
+metadata/_custom_type_script = "uid://ddihurdl2bt6q"
+
+[sub_resource type="Resource" id="Resource_yetei"]
+script = ExtResource("1_ykqia")
+faces_do_dado = 4
+metadata/_custom_type_script = "uid://ddihurdl2bt6q"
+
+[sub_resource type="Resource" id="Resource_ykqia"]
+script = ExtResource("1_ykqia")
+faces_do_dado = 10
 metadata/_custom_type_script = "uid://ddihurdl2bt6q"
 
 [resource]
 script = ExtResource("2_kde4u")
-modo_teste = 2
 id = &"Teste"
 nome = "teste"
-componentes = Array[ExtResource("1_ykqia")]([SubResource("Resource_rql07")])
+componentes = Array[ExtResource("1_ykqia")]([SubResource("Resource_rql07"), SubResource("Resource_yetei"), SubResource("Resource_ykqia")])
 metadata/_custom_type_script = "uid://d3ajrr1jjvyio"

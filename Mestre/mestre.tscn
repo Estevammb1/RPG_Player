@@ -67,8 +67,9 @@ text = "Teste de roll system
 
 [node name="RichTextLabel" type="RichTextLabel" parent="." unique_id=176056714]
 layout_mode = 0
-offset_left = 166.0
-offset_top = 256.0
-offset_right = 345.0
-offset_bottom = 328.0
+offset_left = 105.0
+offset_top = 216.0
+offset_right = 413.0
+offset_bottom = 394.0
+theme_override_font_sizes/normal_font_size = 13
 bbcode_enabled = true
